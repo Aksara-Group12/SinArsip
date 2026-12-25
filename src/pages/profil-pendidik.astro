@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Profil & Biodata Pendidik • Sinarsip Platform" bodyClass="instructor-body bg-[#f8fafc] min-h-screen flex flex-col antialiased">
+<BaseLayout title="Profil & Biodata Pendidik • Platform Sinarsip" bodyClass="instructor-body bg-[#f8fafc] min-h-screen flex flex-col antialiased">
   <Fragment slot="head">
     <!-- Lucide Icons (Official Icon Set for Shadcn UI) -->
   <script is:inline src="https://unpkg.com/lucide@latest"></script>
@@ -24,13 +24,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="flex items-center gap-3.5 min-w-0">
         
         <!-- Back to Dashboard Guru (Icon Arrow Saja Tanpa Card) -->
-        <a href="/instructor-dashboard" class="text-slate-400 hover:text-blue-600 p-1.5 -ml-1 rounded-lg hover:bg-blue-50 transition shrink-0" title="Kembali ke Dasbor Guru">
+        <a href="/dasbor-guru" class="text-slate-400 hover:text-blue-600 p-1.5 -ml-1 rounded-lg hover:bg-blue-50 transition shrink-0" title="Kembali ke Dasbor Guru">
           <i data-lucide="arrow-left" class="w-5 h-5 stroke-[2.2]"></i>
         </a>
 
         <!-- Logo Sinarsip (Tanpa Animasi) -->
-        <a href="/instructor-dashboard" class="shrink-0 hidden sm:flex items-center gap-2" title="Dasbor Guru">
-          <img src="/assets/logo/sinarsiplogo.png" alt="Sinarsip Platform" class="h-9 w-auto object-contain">
+        <a href="/dasbor-guru" class="shrink-0 hidden sm:flex items-center gap-2" title="Dasbor Guru">
+          <img src="/assets/logo/sinarsiplogo.png" alt="Platform Sinarsip" class="h-9 w-auto object-contain">
           <span class="text-lg font-extrabold tracking-tight text-slate-900">Sinarsip</span>
         </a>
         <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
@@ -75,7 +75,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
             
             <div class="py-1">
-              <a href="/instructor-dashboard" class="w-full px-4 py-2.5 text-left text-slate-700 hover:bg-orange-50 hover:text-lms-primary transition flex items-center gap-2.5 font-semibold">
+              <button type="button" onclick="switchProfileTab('personal'); document.getElementById('profile-dropdown-menu')?.classList.add('hidden');" class="w-full px-4 py-2.5 text-left text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition flex items-center gap-2.5 font-semibold">
+                <i data-lucide="user-pen" class="w-4 h-4 text-blue-600"></i>
+                <span>Edit Profil</span>
+              </button>
+              <button type="button" onclick="switchProfileTab('security'); document.getElementById('profile-dropdown-menu')?.classList.add('hidden');" class="w-full px-4 py-2.5 text-left text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition flex items-center gap-2.5 font-semibold">
+                <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
+                <span>Ganti Kata Sandi</span>
+              </button>
+              <a href="/dasbor-guru" class="w-full px-4 py-2.5 text-left text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition flex items-center gap-2.5 font-semibold">
                 <i data-lucide="layout-dashboard" class="w-4 h-4 text-slate-400"></i>
                 <span>Dasbor Guru</span>
               </a>
@@ -139,7 +147,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Divider -->
         <div class="instructor-sidebar-title pt-4">Navigasi Sistem</div>
 
-        <a href="/instructor-dashboard" class="instructor-nav-link text-slate-600 hover:text-lms-primary">
+        <a href="/dasbor-guru" class="instructor-nav-link text-slate-600 hover:text-lms-primary">
           <i data-lucide="arrow-left" class="text-slate-400"></i>
           <span>Kembali ke Dasbor</span>
         </a>
@@ -188,7 +196,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   <h2 class="text-xl sm:text-2xl font-black text-lms-secondary">Bpk. Hendro Wicaksono, S.E., M.M., Ak.</h2>
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-700 font-mono">NIP: 198402122008011004</span>
                 </div>
-                <p class="text-xs text-slate-500 font-medium">Guru Produktif Akuntansi Keuangan Lembaga (AKL) • Sinarsip Vocational Academy</p>
+                <p class="text-xs text-slate-500 font-medium">Guru Produktif Akuntansi Keuangan Lembaga (AKL) • Akademi Vokasi Sinarsip</p>
                 <div class="flex items-center gap-3 text-xs text-slate-400 font-mono pt-0.5">
                   <span>NUPTK: 4839762664200032</span>
                   <span>•</span>
@@ -279,7 +287,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
               <div class="text-[11px] font-bold text-slate-400 uppercase">Unit Kerja / Satminkal</div>
-              <div class="text-sm font-extrabold text-slate-800">Sinarsip Vocational Academy</div>
+              <div class="text-sm font-extrabold text-slate-800">Akademi Vokasi Sinarsip</div>
               <div class="text-[11px] text-slate-500">NPSN: 20523842 • Terakreditasi A</div>
             </div>
 
@@ -429,7 +437,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="lms-panel-card p-6 bg-white space-y-6">
           
           <div class="pb-4 border-b border-slate-100">
-            <h2 class="text-lg font-black text-lms-secondary">Keamanan Akun & Ganti Password</h2>
+            <h2 class="text-lg font-black text-lms-secondary">Keamanan Akun & Ganti Kata Sandi</h2>
             <p class="text-xs text-slate-400">Lindungi akses akun pengajar, bank soal CBT, dan leger nilai siswa</p>
           </div>
 
@@ -522,8 +530,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       if (e) e.preventDefault();
       if (typeof showToast === 'function') {
         showToast('Data pribadi & kontak berhasil diperbarui!', 'success');
-      } else {
-        alert('Data pribadi berhasil disimpan!');
       }
     }
 
@@ -531,12 +537,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       if (e) e.preventDefault();
       if (typeof showToast === 'function') {
         showToast('Kata sandi berhasil diperbarui dengan aman!', 'success');
-      } else {
-        alert('Kata sandi berhasil diubah!');
       }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get('tab');
+      if (tab && document.getElementById(`prof-sec-${tab}`)) {
+        switchProfileTab(tab);
+      }
       if (window.lucide) {
         lucide.createIcons();
       }

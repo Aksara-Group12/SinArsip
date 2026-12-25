@@ -1,5 +1,5 @@
 /**
- * Sinarsip Platform - Modern School Learning System
+ * Platform Sinarsip - Modern School Learning System
  * Dashboard, Geofencing GPS, CBT Engine & Academic Logic (js/dashboard.js)
  */
 
@@ -166,7 +166,7 @@ function switchView(viewName) {
     },
     jadwal: {
       title: 'Jadwal Pelajaran Kelas XII AKL 1',
-      sub: 'Tahun Ajaran 2026/2027 Ganjil • Sinarsip Academy',
+      sub: 'Tahun Ajaran 2026/2027 Ganjil • Akademi Sinarsip',
       breadcrumb: 'Jadwal Pelajaran'
     },
     'jadwal-ujian': {
@@ -509,8 +509,6 @@ function setGPSLocation(status) {
 function submitAbsensi() {
   if (typeof showToast === 'function') {
     showToast('Presensi Masuk Berhasil! Koordinat GPS terverifikasi oleh Geofence Sinarsip.', 'success');
-  } else {
-    alert("Berhasil! Presensi masuk siswa telah divalidasi oleh Geofence Sinarsip.");
   }
 
   // Prepend row to table
@@ -696,8 +694,6 @@ function startLiveClock() {
 function exportNilai(format) {
   if (typeof showToast === 'function') {
     showToast(`Mengunduh Berkas Leger Nilai (${format.toUpperCase()})... Berkas siap dicetak.`, 'info');
-  } else {
-    alert(`Mengunduh Rekap Nilai dalam format ${format.toUpperCase()}`);
   }
 }
 
@@ -849,7 +845,7 @@ function downloadJadwalPelajaran() {
       <div class="kop">
         <h3>LEMBAGA PENDIDIKAN & AKADEMIK</h3>
         <h2>SISTEM INFORMASI MANAJEMEN SEKOLAH</h2>
-        <h1>SINARSIP VOCATIONAL ACADEMY</h1>
+        <h1>AKADEMI VOKASI SINARSIP</h1>
         <p>Jl. Pendidikan Nusantara No. 88, Telp. (021) 7890-1234, Indonesia</p>
         <p>Website: sinarsip.id • Email: support@sinarsip.id • Terakreditasi A</p>
       </div>
@@ -997,7 +993,7 @@ function downloadJadwalPelajaran() {
       </div>
 
       <div style="margin-top: 18px; text-align: center; font-size: 8pt; color: #555; border-top: 1px dashed #ccc; padding-top: 5px;">
-        Dokumen ini diterbitkan secara sah dan otomatis melalui Portal Sistem Informasi Akademik Terpadu (Sinarsip Platform).
+        Dokumen ini diterbitkan secara sah dan otomatis melalui Portal Sistem Informasi Akademik Terpadu (Platform Sinarsip).
       </div>
     </body>
     </html>
@@ -1079,7 +1075,7 @@ function downloadJadwalUjian() {
       <div class="kop">
         <h3>LEMBAGA PENDIDIKAN & AKADEMIK</h3>
         <h2>SISTEM INFORMASI MANAJEMEN SEKOLAH</h2>
-        <h1>SINARSIP VOCATIONAL ACADEMY</h1>
+        <h1>AKADEMI VOKASI SINARSIP</h1>
         <p>Jl. Pendidikan Nusantara No. 88, Telp. (021) 7890-1234, Indonesia</p>
         <p>Website: sinarsip.id • Email: support@sinarsip.id • Terakreditasi A</p>
       </div>
@@ -1200,7 +1196,7 @@ function downloadJadwalUjian() {
       </div>
 
       <div style="margin-top: 16px; text-align: center; font-size: 8pt; color: #555; border-top: 1px dashed #ccc; padding-top: 5px;">
-        Dokumen ini diterbitkan secara sah dan otomatis melalui Portal Sistem Informasi Akademik Terpadu (Sinarsip Platform).
+        Dokumen ini diterbitkan secara sah dan otomatis melalui Portal Sistem Informasi Akademik Terpadu (Platform Sinarsip).
       </div>
     </body>
     </html>
@@ -1334,7 +1330,7 @@ function downloadNilaiRaport() {
       <div class="kop">
         <h3>LEMBAGA PENDIDIKAN & AKADEMIK</h3>
         <h2>SISTEM INFORMASI MANAJEMEN SEKOLAH</h2>
-        <h1>SINARSIP VOCATIONAL ACADEMY</h1>
+        <h1>AKADEMI VOKASI SINARSIP</h1>
         <p>Jl. Pendidikan Nusantara No. 88, Telp. (021) 7890-1234, Indonesia</p>
         <p>Website: sinarsip.id • Email: support@sinarsip.id • Terakreditasi A</p>
       </div>
@@ -1484,7 +1480,7 @@ function downloadNilaiRaport() {
       </div>
 
       <div style="margin-top: 18px; text-align: center; font-size: 8pt; color: #555; border-top: 1px dashed #ccc; padding-top: 5px;">
-        Dokumen ini diterbitkan secara sah dan otomatis melalui Portal Sistem Informasi Akademik Terpadu (Sinarsip Platform).
+        Dokumen ini diterbitkan secara sah dan otomatis melalui Portal Sistem Informasi Akademik Terpadu (Platform Sinarsip).
       </div>
     </body>
     </html>
@@ -1522,8 +1518,6 @@ function handleForgotPasswordSubmit(e) {
   closeForgotPasswordModal();
   if (typeof showToast === 'function') {
     showToast('Tautan atur ulang kata sandi berhasil dikirim ke ' + (contact || 'kontak Anda') + '. Silakan periksa kotak masuk / WhatsApp Anda.', 'success');
-  } else {
-    alert('Tautan atur ulang kata sandi berhasil dikirim ke ' + contact);
   }
 }
 

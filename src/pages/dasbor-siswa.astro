@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Dasbor Siswa Terpadu • Sinarsip Platform" bodyClass="bg-[#f0f4f8] min-h-screen flex flex-col text-slate-800 antialiased font-sans pb-36 sm:pb-28 overflow-y-auto">
+<BaseLayout title="Dasbor Siswa Terpadu • Platform Sinarsip" bodyClass="bg-[#f0f4f8] min-h-screen flex flex-col text-slate-800 antialiased font-sans pb-36 sm:pb-28 overflow-y-auto">
   <Fragment slot="head">
     <!-- Lucide Icons (Official Icon Set for Shadcn UI) -->
   <script is:inline src="https://unpkg.com/lucide@latest"></script>
@@ -30,8 +30,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       
       <!-- Kiri: Logo Sinarsip Ringkas -->
       <div class="shrink-0 flex items-center">
-        <a href="/" class="flex items-center gap-2 shrink-0 py-1" title="Sinarsip Platform - Beranda">
-          <img src="/assets/logo/sinarsiplogo.png" alt="Sinarsip Platform" class="h-8 w-auto object-contain">
+        <a href="/" class="flex items-center gap-2 shrink-0 py-1" title="Platform Sinarsip - Beranda">
+          <img src="/assets/logo/sinarsiplogo.png" alt="Platform Sinarsip" class="h-8 w-auto object-contain">
           <span class="text-lg font-extrabold tracking-tight text-slate-900">Sinarsip</span>
         </a>
       </div>
@@ -82,9 +82,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <div class="text-[10px] text-slate-500 font-mono">NISN: 0058291042 • XII AKL 1</div>
             </div>
             <div class="py-1">
+              <button type="button" onclick="switchView('dashboard'); closeProfileDropdown(); if (typeof showToast === 'function') showToast('Menampilkan halaman profil siswa.', 'info');" class="w-full px-4 py-2.5 text-left text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition flex items-center gap-2.5 font-medium">
+                <i data-lucide="user-pen" class="w-4 h-4 text-blue-600"></i>
+                <span>Edit Profil</span>
+              </button>
               <button type="button" onclick="openForgotPasswordModal(); closeProfileDropdown();" class="w-full px-4 py-2.5 text-left text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition flex items-center gap-2.5 font-medium">
                 <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
-                <span>Lupa Kata Sandi</span>
+                <span>Ganti Kata Sandi</span>
               </button>
             </div>
             <div class="border-t border-slate-100 my-1"></div>
@@ -157,7 +161,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Header Banner Tipis Sambutan (Persis Request User) -->
         <div class="w-full bg-[#d3e7ee] border border-[#bcdde6] text-[#0f4c81] text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-t-xl flex items-center justify-center sm:justify-start gap-2 shadow-2xs">
           <i data-lucide="info" class="w-4 h-4 text-[#0f4c81] shrink-0"></i>
-          <span>Hai, <strong class="font-bold text-[#0c3e69]">Bagus Permadi</strong>. Selamat Datang di Dasbor Siswa Sinarsip Platform</span>
+          <span>Hai, <strong class="font-bold text-[#0c3e69]">Bagus Permadi</strong>. Selamat Datang di Dasbor Siswa Platform Sinarsip</span>
         </div>
 
         <!-- Card 1: Data Identitas Pribadi Siswa (Persis SIM Online Polije Gambar 3) -->
@@ -292,7 +296,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
 
           <div class="text-[10px] text-slate-400 pt-0.5 space-y-0.5">
-            <p>Copyright SIM Siswa Sinarsip Platform @ 2026</p>
+            <p>Hak Cipta SIM Siswa Platform Sinarsip @ 2026</p>
             <p>(Versi 2.8 Build 20261105)</p>
           </div>
         </footer>
@@ -1312,7 +1316,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Scripts -->
   <script is:inline src="/js/main.js"></script>
   <script is:inline src="/js/auth.js"></script>
-  <script is:inline src="/js/dashboard.js"></script>
+  <script is:inline src="/js/dasbor-siswa.js"></script>
   <script is:inline>
     if (window.lucide) {
       lucide.createIcons();

@@ -1,5 +1,5 @@
 /**
- * Sinarsip Platform - School Learning Management System
+ * Platform Sinarsip - School Learning Management System
  * Authentication & Role Management Logic (js/auth.js)
  */
 
@@ -14,10 +14,10 @@ const DEMO_ACCOUNTS = {
     role: 'siswa',
     roleLabel: 'Siswa • XII AKL 1',
     avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150',
-    school: 'Sinarsip Academy',
+    school: 'Akademi Sinarsip',
     class: 'XII Akuntansi Keuangan Lembaga 1',
     defaultView: 'dashboard',
-    redirectUrl: '/dashboard'
+    redirectUrl: '/dasbor-siswa'
   },
   guru: {
     id: 'guru_01',
@@ -28,10 +28,10 @@ const DEMO_ACCOUNTS = {
     role: 'guru',
     roleLabel: 'Guru Mata Pelajaran',
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150',
-    school: 'Sinarsip Academy',
+    school: 'Akademi Sinarsip',
     subject: 'Praktikum Akuntansi Lembaga & Komputer Akuntansi',
     defaultView: 'nilai',
-    redirectUrl: '/instructor-dashboard'
+    redirectUrl: '/dasbor-guru'
   },
   walikelas: {
     id: 'wali_01',
@@ -42,10 +42,10 @@ const DEMO_ACCOUNTS = {
     role: 'walikelas',
     roleLabel: 'Wali Kelas XII AKL 1',
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150',
-    school: 'Sinarsip Academy',
+    school: 'Akademi Sinarsip',
     classManaged: 'XII AKL 1',
     defaultView: 'dashboard',
-    redirectUrl: '/instructor-dashboard'
+    redirectUrl: '/dasbor-walikelas'
   },
   admin: {
     id: 'admin_01',
@@ -56,10 +56,10 @@ const DEMO_ACCOUNTS = {
     role: 'admin',
     roleLabel: 'Admin Sekolah / TU',
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150',
-    school: 'Sinarsip Academy',
+    school: 'Akademi Sinarsip',
     department: 'Tata Usaha & Dapodik',
     defaultView: 'dashboard',
-    redirectUrl: '/instructor-dashboard'
+    redirectUrl: '/dasbor-admin'
   },
   kepsek: {
     id: 'kepsek_01',
@@ -70,10 +70,10 @@ const DEMO_ACCOUNTS = {
     role: 'kepsek',
     roleLabel: 'Kepala Sekolah',
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150',
-    school: 'Sinarsip Academy',
+    school: 'Akademi Sinarsip',
     department: 'Pimpinan Eksekutif',
     defaultView: 'dashboard',
-    redirectUrl: '/instructor-dashboard'
+    redirectUrl: '/dasbor-kepsek'
   },
   superadmin: {
     id: 'super_01',
@@ -84,10 +84,10 @@ const DEMO_ACCOUNTS = {
     role: 'superadmin',
     roleLabel: 'Super Admin Sistem',
     avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=150',
-    school: 'Sinarsip Academy',
+    school: 'Akademi Sinarsip',
     department: 'Infrastruktur & Keamanan',
     defaultView: 'dashboard',
-    redirectUrl: '/instructor-dashboard'
+    redirectUrl: '/dasbor-superadmin'
   }
 };
 
@@ -143,8 +143,6 @@ function handleLoginSubmit(e) {
   if (!enteredId || !enteredPass) {
     if (typeof showToast === 'function') {
       showToast('Harap masukkan Nama Pengguna dan Kata Sandi!', 'error');
-    } else {
-      alert('Harap masukkan Nama Pengguna dan Kata Sandi!');
     }
     return;
   }
@@ -174,7 +172,6 @@ function handleLoginSubmit(e) {
     } else {
       const msg = 'Kata sandi tidak sesuai! Silakan periksa kembali kata sandi Anda.';
       if (typeof showToast === 'function') showToast(msg, 'error');
-      else alert(msg);
     }
     return;
   }
@@ -193,8 +190,6 @@ function handleLoginSubmit(e) {
   const msg = 'Nama pengguna atau kata sandi tidak ditemukan! Contoh akun pengujian: bagus (siswa123), guru (guru123), wali (wali123), admin (admin123), kepsek (kepsek123), superadmin (superadmin123).';
   if (typeof showToast === 'function') {
     showToast(msg, 'error');
-  } else {
-    alert(msg);
   }
 }
 
@@ -215,7 +210,7 @@ function performLogin(account) {
   }
 
   setTimeout(() => {
-    window.location.href = account.redirectUrl || (account.role === 'siswa' ? '/dashboard' : '/instructor-dashboard');
+    window.location.href = account.redirectUrl || (account.role === 'siswa' ? '/dasbor-siswa' : '/dasbor-guru');
   }, 600);
 }
 
@@ -263,7 +258,7 @@ async function logoutUser() {
 
   if (confirmed) {
     localStorage.removeItem('sinarsip_current_user');
-    window.location.href = '/login';
+    window.location.href = '/masuk';
   }
 }
 

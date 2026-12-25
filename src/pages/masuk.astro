@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Masuk ke Sistem • Sinarsip Platform" bodyClass="min-h-screen w-screen flex flex-col lg:flex-row bg-white antialiased font-sans overflow-x-hidden selection:bg-blue-600 selection:text-white">
+<BaseLayout title="Masuk ke Sistem • Platform Sinarsip" bodyClass="min-h-screen w-screen flex flex-col lg:flex-row bg-white antialiased font-sans overflow-x-hidden selection:bg-blue-600 selection:text-white">
   <Fragment slot="head">
     <!-- Lucide Icons (Official Icon Set for Shadcn UI) -->
   <script is:inline src="https://unpkg.com/lucide@latest"></script>
@@ -20,7 +20,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <aside class="relative w-full lg:w-1/2 p-6 sm:p-10 lg:p-12 flex flex-col justify-between shrink-0 overflow-hidden text-white z-0">
     
     <!-- Background Layer (Agak Buram Dikit / Soft Bokeh Blur) -->
-    <div class="absolute inset-0 bg-cover bg-center filter blur-[3.5px] scale-105 -z-10 transition-all duration-300" style="background-image: url('assets/images/login-bg.jpg');"></div>
+    <div class="absolute inset-0 bg-cover bg-center filter blur-[3.5px] scale-105 -z-10 transition-all duration-300" style="background-image: url('/assets/images/login-bg.jpg');"></div>
     <!-- Subtle Ambient Darkener agar teks putih tetap terbaca nyaman -->
     <div class="absolute inset-0 bg-slate-900/25 -z-10"></div>
 
@@ -29,8 +29,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="/" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-white/90 hover:text-white hover:bg-white/20 transition group backdrop-blur-xs shrink-0" title="Kembali ke Beranda">
         <i data-lucide="arrow-left" class="w-5 h-5 stroke-[2.2]"></i>
       </a>
-      <a href="/" class="inline-flex items-center gap-2.5" title="Sinarsip Platform">
-        <img src="/assets/logo/sinarsiplogo.png" alt="Sinarsip Platform" class="h-10 sm:h-11 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
+      <a href="/" class="inline-flex items-center gap-2.5" title="Platform Sinarsip">
+        <img src="/assets/logo/sinarsiplogo.png" alt="Platform Sinarsip" class="h-10 sm:h-11 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
         <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]">Sinarsip</span>
       </a>
     </div>

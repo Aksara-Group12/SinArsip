@@ -1,5 +1,5 @@
 /**
- * Sinarsip Platform - School Learning Management System
+ * Platform Sinarsip - School Learning Management System
  * DreamsLMS Style Multi-Role Dashboard Logic (js/instructor.js)
  * Mendukung 5 Role Staff: Guru Mapel, Wali Kelas, Admin TU, Kepsek, Super Admin
  */
@@ -75,7 +75,7 @@ const ROLE_NAV_CONFIGS = {
     ]
   },
   superadmin: {
-    roleTitle: 'Menu Super Admin IT',
+    roleTitle: 'Menu Super Admin TI',
     defaultView: 'super-dashboard',
     headerAction: {
       label: 'Cadangkan Basis Data',
@@ -168,6 +168,15 @@ function switchInstructorView(viewId) {
   }
 }
 
+const ROLE_ROUTES = {
+  guru: '/dasbor-guru',
+  walikelas: '/dasbor-walikelas',
+  admin: '/dasbor-admin',
+  kepsek: '/dasbor-kepsek',
+  superadmin: '/dasbor-superadmin',
+  siswa: '/dasbor-siswa'
+};
+
 // Inisialisasi Konteks Role Pengguna Aktif
 function initRoleContext() {
   let user = null;
@@ -178,8 +187,21 @@ function initRoleContext() {
     console.error('Error parsing stored user:', err);
   }
 
-  // Jika belum login atau role siswa, defaultkan ke walikelas untuk view staf
-  if (!user || user.role === 'siswa' || !ROLE_NAV_CONFIGS[user.role]) {
+  const pageRole = window.__SINARSIP_DEFAULT_ROLE__;
+  if (pageRole && ROLE_NAV_CONFIGS[pageRole]) {
+    if (!user || user.role !== pageRole) {
+      user = (typeof DEMO_ACCOUNTS !== 'undefined' && DEMO_ACCOUNTS[pageRole])
+        ? DEMO_ACCOUNTS[pageRole]
+        : {
+            role: pageRole,
+            name: 'Staf Akademik',
+            nisn: '198402122008011004',
+            roleLabel: pageRole.toUpperCase(),
+            avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250'
+          };
+      localStorage.setItem('sinarsip_current_user', JSON.stringify(user));
+    }
+  } else if (!user || user.role === 'siswa' || !ROLE_NAV_CONFIGS[user.role]) {
     user = (typeof DEMO_ACCOUNTS !== 'undefined' && DEMO_ACCOUNTS.walikelas) ? DEMO_ACCOUNTS.walikelas : {
       role: 'walikelas',
       name: 'Bpk. Hendro, S.E., Ak.',
@@ -226,10 +248,15 @@ function initRoleContext() {
   switchInstructorView(roleCfg.defaultView);
 }
 
-// Beralih Role Secara Cepat untuk Keperluan Testing
+// Beralih Role Secara Cepat untuk Keperluan Testing (Navigasi ke Rute Astro Masing-Masing Peran)
 function switchActiveRole(roleKey) {
   if (typeof DEMO_ACCOUNTS !== 'undefined' && DEMO_ACCOUNTS[roleKey]) {
     localStorage.setItem('sinarsip_current_user', JSON.stringify(DEMO_ACCOUNTS[roleKey]));
+    const targetRoute = ROLE_ROUTES[roleKey];
+    if (targetRoute && window.location.pathname !== targetRoute) {
+      window.location.href = targetRoute;
+      return;
+    }
     initRoleContext();
     if (typeof showToast === 'function') {
       showToast(`Beralih ke mode tampilan: ${DEMO_ACCOUNTS[roleKey].roleLabel}`, 'info');
@@ -440,8 +467,6 @@ function submitNewExam(e) {
   closeCreateExamModal();
   if (typeof showToast === 'function') {
     showToast('Paket Soal CBT Baru Berhasil Diterbitkan untuk Siswa!', 'success');
-  } else {
-    alert('Paket Soal CBT Baru Berhasil Diterbitkan!');
   }
 }
 
@@ -487,8 +512,6 @@ function saveProfileSettings(e) {
   
   if (typeof showToast === 'function') {
     showToast('Biodata & kontak Bpk. Hendro berhasil diperbarui!', 'success');
-  } else {
-    alert('Perubahan profil berhasil disimpan!');
   }
 }
 
@@ -813,7 +836,7 @@ function printRaportSiswa(nama, nisn, kelas) {
       <body>
         <div class="kop">
           <h2>LEMBAGA PENDIDIKAN & AKADEMIK</h2>
-          <h3>SINARSIP VOCATIONAL ACADEMY (TERAKREDITASI A)</h3>
+          <h3>AKADEMI VOKASI SINARSIP (TERAKREDITASI A)</h3>
           <p>Jl. Pendidikan Nusantara No. 88, Indonesia • Telp: (021) 7890-1234 • Email: support@sinarsip.id</p>
         </div>
         <div class="title">LAPORAN CAPAIAN HASIL BELAJAR PESERTA DIDIK (RAPORT)</div>
@@ -880,8 +903,6 @@ function saveKonselingNotes(e) {
   if (e) e.preventDefault();
   if (typeof showToast === 'function') {
     showToast('Catatan perkembangan karakter & konseling siswa berhasil disimpan ke Raport.', 'success');
-  } else {
-    alert('Catatan berhasil disimpan!');
   }
 }
 

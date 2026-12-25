@@ -1,5 +1,5 @@
 /**
- * Sinarsip Platform - Modern School Learning System
+ * Platform Sinarsip - Modern School Learning System
  * Global Utilities & Common Helpers (js/main.js)
  */
 
