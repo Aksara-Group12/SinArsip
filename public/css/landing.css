@@ -1,0 +1,191 @@
+/* ==============================================================
+   Sinarsip Platform - Modern School Learning System
+   Landing Page Specific Stylesheet (landing.css)
+   ============================================================== */
+
+/* Hero Premium Modern Vocational School Background (Kelihatan Jelas & Nyata) */
+.hero-glow-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: #f8fafc;
+  background-image: 
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.22) 45%, rgba(248, 250, 252, 0.95) 100%),
+    url('../assets/images/hero-smk.jpg');
+  background-size: cover;
+  background-position: center 25%;
+  background-repeat: no-repeat;
+}
+
+.hero-glow-bg::before {
+  display: none;
+}
+
+/* Gradasi Memudar Lembut ke Putih di Batas Bawah (Seamless Fade to White) */
+.hero-glow-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 35%, rgba(255, 255, 255, 0.85) 70%, #ffffff 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ==============================================================
+   Teks Judul Hitam Stroke Putih & Efek Bersinar (Sesuai Permintaan)
+   ============================================================== */
+.hero-title-style {
+  color: #0f172a;
+  -webkit-text-stroke: 1.2px #ffffff;
+  paint-order: stroke fill;
+  text-shadow: 
+    -1.5px -1.5px 0 #ffffff,
+     1.5px -1.5px 0 #ffffff,
+    -1.5px  1.5px 0 #ffffff,
+     1.5px  1.5px 0 #ffffff,
+     0 0 16px rgba(255, 255, 255, 0.95),
+     0 0 30px rgba(255, 255, 255, 0.85);
+}
+
+.hero-sub-stroke {
+  color: #0f172a;
+  text-shadow: 
+    -1px -1px 0 #ffffff,
+     1px -1px 0 #ffffff,
+    -1px  1px 0 #ffffff,
+     1px  1px 0 #ffffff,
+     0 0 12px rgba(255, 255, 255, 0.95);
+}
+
+/* ==============================================================
+   Badge Mikro Bebas Tanpa Card (Hanya Efek Bersinar Halus)
+   ============================================================== */
+.hero-badge-glow {
+  color: #0f172a;
+  text-shadow: 
+    -1px -1px 0 #ffffff,
+     1px -1px 0 #ffffff,
+    -1px  1px 0 #ffffff,
+     1px  1px 0 #ffffff,
+     0 0 10px rgba(255, 255, 255, 1),
+     0 0 20px rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95));
+}
+
+@keyframes heroPulseGlow {
+  0% { transform: translateX(-50%) scale(0.95); opacity: 0.8; }
+  100% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+}
+
+@keyframes heroFloatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-30px, -20px) scale(1.1); }
+}
+
+/* Hero Interactive Showcase Card Glassmorphism */
+.hero-glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(226, 232, 240, 0.8);
+}
+
+.hero-glass-card:hover {
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateY(-4px);
+  box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15), 0 0 0 1px rgba(199, 210, 254, 0.8);
+}
+
+/* Feature Card Hover & Glow */
+.feature-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 35px -10px rgba(124, 58, 237, 0.12);
+  border-color: #c4b5fd;
+}
+
+.feature-icon-wrapper {
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon-wrapper {
+  transform: scale(1.1) rotate(3deg);
+}
+
+/* Interactive Preview Floating Cards */
+.mockup-window {
+  border-radius: 24px;
+  box-shadow: 0 25px 60px -15px rgba(30, 41, 59, 0.2);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: #ffffff;
+}
+
+/* Interactive Tab Selector in Landing */
+.demo-tab-btn.active {
+  background-color: #ffffff;
+  color: #7c3aed;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+  font-weight: 700;
+}
+
+/* Accordion FAQ */
+.faq-item {
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 0.2s ease;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 250px;
+  opacity: 1;
+  padding-bottom: 1rem;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-icon {
+  transition: transform 0.3s ease;
+}
+
+/* Floating stats badge */
+.badge-floating {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 15px 30px -10px rgba(15, 23, 42, 0.12);
+}
+
+/* ==============================================================
+   Custom AOS Animation: Muncul dari Blur ke Nyata untuk Kotak & Footer
+   ============================================================== */
+[data-aos="blur-in"] {
+  opacity: 0;
+  filter: blur(16px);
+  transform: translateY(24px);
+  transition-property: opacity, filter, transform;
+}
+
+[data-aos="blur-in"].aos-animate {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0);
+}
+
+

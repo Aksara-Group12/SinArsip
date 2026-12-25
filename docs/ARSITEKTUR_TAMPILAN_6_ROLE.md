@@ -1,7 +1,7 @@
-# 🖥️ ARSITEKTUR TAMPILAN & STRUKTUR MENU 6 ROLE SinauDir
+# 🖥️ ARSITEKTUR TAMPILAN & STRUKTUR MENU 6 ROLE Sinarsip
 ## SMK Puger Jember — Sistem Informasi Pembelajaran Terintegrasi (APK Learning)
 
-Dokumen ini merupakan panduan implementasi teknis antarmuka (*User Interface / UI*) untuk **seluruh 6 Role Resmi** pada sistem **SinauDir SMK Puger**.
+Dokumen ini merupakan panduan implementasi teknis antarmuka (*User Interface / UI*) untuk **seluruh 6 Role Resmi** pada sistem **Sinarsip SMK Puger**.
 
 ---
 
@@ -126,5 +126,5 @@ Dokumen ini merupakan panduan implementasi teknis antarmuka (*User Interface / U
    - Tombol buat cadangan basis data (*Backup SQL/JSON*), restore data, dan log audit aktivitas sistem.
 
 ---
-*Dokumen resmi sistem SinauDir SMK Puger Jember • Versi 2.8*
+*Dokumen resmi sistem Sinarsip SMK Puger Jember • Versi 2.8*
 

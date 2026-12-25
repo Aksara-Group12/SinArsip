@@ -1,5 +1,5 @@
 # 🔑 DAFTAR AKUN DAN KREDENSIAL TESTING 6 ROLE
-## Sistem Informasi Pembelajaran Terintegrasi (SinauDir) — SMK Puger Jember
+## Sistem Informasi Pembelajaran Terintegrasi (Sinarsip) — SMK Puger Jember
 
 Dokumen ini berisi daftar nama pengguna (*username*), nomor induk (NISN/NIP), dan kata sandi (*password*) yang dirancang khusus agar **mudah diingat dan cepat diuji** untuk masing-masing dari **6 Role Resmi** sesuai *Proposal Sistem APK Learning SMK Puger*.
 
@@ -27,7 +27,7 @@ super admin : superadmin / superadmin123
 
 ## 🚀 Cara Cepat Melakukan Pengujian di Halaman Login
 
-Halaman [`login.html`](file:///d:/Projects/Joki/SinauDir/login.html) kini menggunakan **Portal Login Terpadu (Single Portal)**. Anda tidak perlu lagi memilih tab role secara manual:
+Halaman [`login.html`](file:///d:/Projects/Joki/Sinarsip/login.html) kini menggunakan **Portal Login Terpadu (Single Portal)**. Anda tidak perlu lagi memilih tab role secara manual:
 
 1. **Masukkan Username**: Cukup ketikkan salah satu username role yang ingin Anda uji:
    - `bagus` (Role Siswa)

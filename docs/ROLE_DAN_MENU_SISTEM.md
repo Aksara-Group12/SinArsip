@@ -1,4 +1,4 @@
-# 📋 PANDUAN LENGKAP ROLE DAN MENU SISTEM SinauDir (APK LEARNING)
+# 📋 PANDUAN LENGKAP ROLE DAN MENU SISTEM Sinarsip (APK LEARNING)
 ## SMK Puger Jember — Sistem Informasi Pembelajaran Terintegrasi
 
 > Dokumen ini disusun berdasarkan analisis dokumen resmi **`Proposal_Sistem_APK_Learning_SMK_Puger.pdf`** yang mencakup integrasi modul: **Absensi GPS Geofence**, **Rekap Nilai Akademik**, **Ujian Digital (CBT)**, dan **Manajemen Laporan Sekolah**.
@@ -24,7 +24,7 @@
 
 ## 1. Ringkasan Modul Utama Sistem
 
-Sesuai proposal, sistem SinauDir (APK Learning) terbagi menjadi 5 modul operasional:
+Sesuai proposal, sistem Sinarsip (APK Learning) terbagi menjadi 5 modul operasional:
 
 | Modul | Deskripsi Operasional |
 | :--- | :--- |
@@ -60,7 +60,7 @@ Berdasarkan dokumen proposal Bab 3 (*Role dan Hak Akses Pengguna*), sistem diran
 
 ### A. Super Admin
 
-Role dengan hak akses teknis tertinggi pada infrastruktur aplikasi SinauDir.
+Role dengan hak akses teknis tertinggi pada infrastruktur aplikasi Sinarsip.
 
 #### 1. Yang Bisa Dilakukan:
 - Mengatur konfigurasi global sistem dan kredensial aplikasi.
@@ -302,5 +302,5 @@ flowchart TD
 ```
 
 ---
-*Dokumen ini diperbarui secara resmi untuk menyelaraskan arsitektur perangkat lunak SinauDir (APK Learning SMK Puger).*
+*Dokumen ini diperbarui secara resmi untuk menyelaraskan arsitektur perangkat lunak Sinarsip (APK Learning SMK Puger).*
 

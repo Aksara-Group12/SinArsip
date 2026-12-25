@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📱 SinauDir
+# 📱 Sinarsip
 
 **Aplikasi Pembelajaran Mobile (APK) Inovatif untuk Akses Edukasi yang Lebih Mudah dan Interaktif**
 
@@ -15,7 +15,7 @@
 
 ## 🎯 Tentang Proyek Ini
 
-**SinauDir** adalah inisiatif pengembangan aplikasi mobile (APK) dan desktop (Komputer) di bidang teknologi pendidikan (*EdTech*) yang dirancang oleh **ZeroBug Team**. Aplikasi ini bertujuan untuk menyediakan platform pembelajaran yang aksesibel, interaktif, dan mudah digunakan oleh siswa, mahasiswa, maupun pembelajar mandiri.
+**Sinarsip** adalah inisiatif pengembangan aplikasi mobile (APK) dan desktop (Komputer) di bidang teknologi pendidikan (*EdTech*) yang dirancang oleh **ZeroBug Team**. Aplikasi ini bertujuan untuk menyediakan platform pembelajaran yang aksesibel, interaktif, dan mudah digunakan oleh siswa, mahasiswa, maupun pembelajar mandiri.
 
 Saat ini, proyek berada pada **Fase 1: Perencanaan & Desain**, yang mencakup penyusunan proposal kebutuhan dan pembuatan *mockup* antarmuka pengguna (UI/UX) untuk memvalidasi alur penggunaan sebelum masuk ke tahap pengembangan kode (*development*).
 
@@ -23,7 +23,7 @@ Saat ini, proyek berada pada **Fase 1: Perencanaan & Desain**, yang mencakup pen
 
 ## ✨ Fitur yang Direncanakan
 
-Berdasarkan proposal awal, SinauDir akan menghadirkan fitur-fitur inti berikut:
+Berdasarkan proposal awal, Sinarsip akan menghadirkan fitur-fitur inti berikut:
 
 | Fitur | Deskripsi |
 |---------|-------------|
@@ -40,7 +40,7 @@ Berdasarkan proposal awal, SinauDir akan menghadirkan fitur-fitur inti berikut:
 Repository ini saat ini berfokus pada dokumentasi dan aset desain:
 
 ```text
-SinauDir/
+Sinarsip/
 ├── docs/                   # 📄 Dokumentasi Proyek
 │   └── proposal.md         # Proposal pembelajaran APK (Latar belakang, tujuan, fitur, target user)
 ├── mockup/                 # 🎨 A

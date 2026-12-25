@@ -1,0 +1,2510 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Dasbor Staf & Pengajar • Sinarsip Platform" bodyClass="instructor-body bg-[#f8fafc] min-h-screen flex flex-col antialiased">
+  <Fragment slot="head">
+    <!-- Lucide Icons (Official Icon Set for Shadcn UI) -->
+  <script is:inline src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- FontAwesome Icons 6 (Fallback) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Chart.js CDN -->
+  <script is:inline src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  
+  
+
+  <!-- Modular CSS Files -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/instructor.css">
+  </Fragment>
+
+  <!-- ============================================================== -->
+  <!-- 1. FULL-WIDTH CLEAN NAVBAR HEADER (Dengan Pembatas Sidebar & Free Teks Judul) -->
+  <!-- ============================================================== -->
+  <header class="instructor-full-header bg-white border-b border-slate-200 sticky top-0 shrink-0 z-40">
+    <div class="flex items-center justify-between w-full h-16 sm:h-[70px]">
+      
+      <!-- Kiri: Brand / Logo Selebar Sidebar (280px) dengan Pembatas Vertikal Tegas -->
+      <div class="lg:w-[280px] shrink-0 h-full flex items-center justify-between px-5 sm:px-6 lg:border-r border-slate-200">
+        <a href="/" class="flex items-center gap-2.5 py-0.5" title="Sinarsip Platform - Beranda">
+          <img src="/assets/logo/sinarsiplogo.png" alt="Sinarsip Platform" class="h-9 sm:h-10 w-auto object-contain">
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">Sinarsip</span>
+        </a>
+
+        <!-- Tombol Menu Mobile Drawer (HP) di area logo -->
+        <button type="button" onclick="toggleInstructorMobileSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none transition" title="Buka Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Kanan Header: Free Teks Judul Dasbor + Tombol Aksi & Profil -->
+      <div class="flex-1 h-full flex items-center justify-between px-4 sm:px-6 lg:px-8 gap-4 overflow-hidden">
+        
+        <!-- Tengah: Free Teks Judul Dasbor (Tanpa Card / Wadah Box) -->
+        <div id="header-center-title-container" class="flex-1 flex items-center min-w-0 pr-3">
+          <h1 id="header-center-banner" class="text-slate-800 font-extrabold text-sm sm:text-base lg:text-lg tracking-tight truncate">
+            Dasbor Administrasi Sekolah & Layanan Tata Usaha
+          </h1>
+        </div>
+
+        <!-- Kanan Sendiri: Button Aksi Dinamis + Profil User + Quick Switch Role -->
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+          
+          <!-- Button Aksi Dinamis Berdasarkan Role (Diisi oleh JS) -->
+          <div id="header-action-container">
+            <button onclick="openCreateExamModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm hover:shadow transition flex items-center gap-1.5 shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Buat Ujian CBT</span>
+            </button>
+          </div>
+
+          <!-- Avatar Profil Bulat dengan Dropdown Menu (Right Aligned) -->
+          <div class="relative shrink-0">
+            <button type="button" onclick="toggleProfileDropdown(event)" id="btn-profile-dropdown" class="block rounded-full ring-2 ring-slate-200 hover:ring-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 transition shadow-2xs group" title="Buka Menu Profil & Akun">
+              <img id="header-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250" alt="Avatar Pengguna" class="instructor-avatar-img group-hover:scale-105 transition">
+            </button>
+
+            <!-- Shadcn UI Dropdown Menu: right-0 agar rapi di pojok kanan -->
+            <div id="profile-dropdown-menu" class="hidden absolute right-0 top-full mt-2.5 w-64 rounded-2xl bg-white border border-slate-200 shadow-2xl z-50 py-1.5 animate-fade-in text-xs">
+              <div class="px-4 py-3 border-b border-slate-100 bg-slate-50/60 rounded-t-2xl">
+                <div id="header-user-name" class="font-extrabold text-slate-900 text-sm truncate">Bpk. Hendro, S.E., Ak.</div>
+                <div id="header-user-nip" class="text-[11px] text-slate-500 font-mono mt-0.5">NIP: 198402122008011004</div>
+                <span id="header-user-badge" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 text-blue-700 border border-blue-200/60">Wali Kelas XII AKL 1</span>
+              </div>
+              
+              <div class="py-1">
+                <a href="/instructor-profile" class="w-full px-4 py-2.5 text-left text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition flex items-center gap-2.5 font-semibold">
+                  <i data-lucide="user" class="w-4 h-4 text-slate-400"></i>
+                  <span>Profil & Biodata</span>
+                </a>
+              </div>
+
+              <!-- Ganti Peran Cepat untuk Kemudahan Pengujian -->
+              <div class="px-4 py-2.5 border-t border-slate-100 bg-slate-50/70">
+                <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                  <span>Ganti Peran Uji:</span>
+                  <span class="text-[9px] font-mono text-blue-600 font-bold">1-Klik</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1 text-[11px]">
+                  <button type="button" onclick="switchActiveRole('walikelas')" class="px-2 py-1 rounded bg-white hover:bg-blue-50 hover:text-blue-700 border border-slate-200 font-semibold text-left truncate shadow-2xs">Wali Kelas</button>
+                  <button type="button" onclick="switchActiveRole('guru')" class="px-2 py-1 rounded bg-white hover:bg-blue-50 hover:text-blue-700 border border-slate-200 font-semibold text-left truncate shadow-2xs">Guru Mapel</button>
+                  <button type="button" onclick="switchActiveRole('admin')" class="px-2 py-1 rounded bg-white hover:bg-blue-50 hover:text-blue-700 border border-slate-200 font-semibold text-left truncate shadow-2xs">Admin TU</button>
+                  <button type="button" onclick="switchActiveRole('kepsek')" class="px-2 py-1 rounded bg-white hover:bg-blue-50 hover:text-blue-700 border border-slate-200 font-semibold text-left truncate shadow-2xs">Kepsek</button>
+                  <button type="button" onclick="switchActiveRole('superadmin')" class="col-span-2 px-2 py-1 rounded bg-white hover:bg-blue-50 hover:text-blue-700 border border-slate-200 font-semibold text-left truncate shadow-2xs text-center text-purple-700">Super Admin IT</button>
+                </div>
+              </div>
+
+              <div class="border-t border-slate-100 my-1"></div>
+
+              <div class="py-1">
+                <button type="button" onclick="logoutUser()" class="w-full px-4 py-2 text-left text-rose-600 hover:bg-rose-50 transition flex items-center gap-2.5 font-semibold">
+                  <i data-lucide="log-out" class="w-4 h-4 text-rose-500"></i>
+                  <span>Keluar dari Sistem</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- 2. BODY SPLIT: SIDEBAR FULL HEIGHT (KIRI) + MAIN CONTENT (KANAN) -->
+  <!-- ============================================================== -->
+  <div class="instructor-layout-wrapper flex-1 flex w-full min-h-[calc(100vh-64px)] sm:min-h-[calc(100vh-70px)]">
+    
+    <!-- ============================================================ -->
+    <!-- LEFT: SIDEBAR FULL-HEIGHT EDGE-TO-EDGE                       -->
+    <!-- ============================================================ -->
+    <aside id="instructor-sidebar-aside" class="hidden lg:flex instructor-full-sidebar custom-scroll flex-col shrink-0 bg-white border-r border-slate-200">
+      
+      <!-- Dynamic Top Menus Container (Di-render Otomatis Berdasarkan Role) -->
+      <div id="sidebar-menu-container" class="space-y-1 py-3 px-1">
+        <!-- Konten menu dinamis akan dimuat oleh renderRoleSidebar() di js/instructor.js -->
+      </div>
+
+    </aside>
+
+    <!-- ============================================================ -->
+    <!-- RIGHT: SCROLLABLE MAIN CONTENT (HANYA BAGIAN INI YANG DI-SCROLL) -->
+    <!-- ============================================================ -->
+    <main id="instructor-main-content" class="instructor-main-scroll flex-1 min-w-0 p-4 sm:p-5 lg:p-6 space-y-4 sm:space-y-4.5 pb-32">
+      
+      <!-- ======================================================== -->
+      <!-- VIEW 1: DASHBOARD UTAMA GURU -->
+      <!-- ======================================================== -->
+      <div id="sec-dashboard" class="instructor-section space-y-6 sm:space-y-7">
+        
+        <!-- TOP 4 METRIC CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          
+          <!-- Metric 1 -->
+          <div class="lms-stat-card">
+            <div class="lms-stat-info">
+              <div class="lms-stat-label">Siswa Binaan</div>
+              <div class="lms-stat-number">340</div>
+              <div class="lms-stat-sub text-emerald-600 flex items-center gap-1">
+                <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                <span>+12 Siswa semester ini</span>
+              </div>
+            </div>
+            <div class="lms-stat-icon-wrap icon-orange">
+              <i data-lucide="graduation-cap"></i>
+            </div>
+          </div>
+
+          <!-- Metric 2 -->
+          <div class="lms-stat-card">
+            <div class="lms-stat-info">
+              <div class="lms-stat-label">Presensi GPS Siswa</div>
+              <div class="lms-stat-number">96.8%</div>
+              <div class="lms-stat-sub text-emerald-600 flex items-center gap-1">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span>Radius 80m Valid</span>
+              </div>
+            </div>
+            <div class="lms-stat-icon-wrap icon-green">
+              <i data-lucide="map-pin"></i>
+            </div>
+          </div>
+
+          <!-- Metric 3 -->
+          <div class="lms-stat-card">
+            <div class="lms-stat-info">
+              <div class="lms-stat-label">Sesi CBT Aktif</div>
+              <div class="lms-stat-number">3 Sesi</div>
+              <div class="lms-stat-sub text-indigo-600 flex items-center gap-1">
+                <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+                <span>Autosave Aktif</span>
+              </div>
+            </div>
+            <div class="lms-stat-icon-wrap icon-blue">
+              <i data-lucide="laptop"></i>
+            </div>
+          </div>
+
+          <!-- Metric 4 -->
+          <div class="lms-stat-card">
+            <div class="lms-stat-info">
+              <div class="lms-stat-label">Rata-rata Nilai Kelas</div>
+              <div class="lms-stat-number">88.4</div>
+              <div class="lms-stat-sub text-purple-600 flex items-center gap-1">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                <span>Predikat A (Tuntas)</span>
+              </div>
+            </div>
+            <div class="lms-stat-icon-wrap icon-purple">
+              <i data-lucide="sparkles"></i>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CHARTS SECTION: Performance Line + Donut GPS -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          
+          <!-- Left Chart -->
+          <div class="xl:col-span-8 lms-panel-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+                <div>
+                  <h3 class="font-extrabold text-lms-secondary text-base">Tren Nilai Kompetensi & Presensi</h3>
+                  <p class="text-xs text-slate-400">Rata-rata capaian belajar vs kedisiplinan kehadiran bulanan</p>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                  <span class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
+                    <span class="w-2.5 h-2.5 rounded-full bg-lms-primary inline-block"></span> Nilai CBT
+                  </span>
+                  <span class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
+                    <span class="w-2.5 h-2.5 rounded-full bg-lms-blue inline-block"></span> Kehadiran %
+                  </span>
+                </div>
+              </div>
+
+              <div class="h-64 w-full">
+                <canvas id="instructorPerfChart"></canvas>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Rata-rata ketuntasan kelas kejuruan: <strong class="text-emerald-600">94.2% Tuntas</strong></span>
+              <a href="javascript:void(0)" onclick="switchInstructorView('grades')" class="font-bold text-lms-primary hover:underline">
+                Buka Lembar Leger &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Donut Chart -->
+          <div class="xl:col-span-4 lms-panel-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-lms-secondary text-sm">Presensi GPS Geofence</h3>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Hari Ini</span>
+              </div>
+
+              <div class="h-44 relative flex items-center justify-center my-1">
+                <canvas id="instructorDonutChart"></canvas>
+                <div class="absolute text-center pointer-events-none">
+                  <span class="text-2xl font-extrabold text-lms-secondary font-mono">95.4%</span>
+                  <span class="block text-[10px] text-slate-400 font-semibold uppercase">Tepat Waktu</span>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-slate-600">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Hadir Tepat Waktu (&le;80m)
+                  </span>
+                  <span class="font-bold text-slate-800 font-mono">324 Siswa</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-slate-600">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Terlambat Masuk
+                  </span>
+                  <span class="font-bold text-slate-800 font-mono">11 Siswa</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-slate-600">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Izin / Sakit Terdata
+                  </span>
+                  <span class="font-bold text-slate-800 font-mono">5 Siswa</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+              <a href="javascript:void(0)" onclick="switchInstructorView('attendance')" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-center rounded-xl text-xs font-bold block transition">
+                Lihat Detail Koordinat &rarr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TABLE: KELAS & MATA PELAJARAN -->
+        <div class="lms-panel-card">
+          
+          <div class="lms-panel-header">
+            <div>
+              <h3 class="font-extrabold text-lms-secondary text-base">Kelas & Mata Pelajaran yang Diampu</h3>
+              <p class="text-xs text-slate-400">Progres capaian modul kurikulum semester ganjil</p>
+            </div>
+            <button onclick="openCreateExamModal()" class="btn-lms-primary text-xs">
+              <i class="fa-solid fa-plus text-xs"></i> Tambah Silabus
+            </button>
+          </div>
+
+          <div class="overflow-x-auto custom-scroll">
+            <table class="lms-table">
+              <thead>
+                <tr>
+                  <th>Mata Pelajaran & Silabus</th>
+                  <th>Kelas</th>
+                  <th>Jumlah Siswa</th>
+                  <th>Capaian Kurikulum</th>
+                  <th>Rata-rata Nilai</th>
+                  <th>Status</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=120" alt="Thumb" class="course-thumb-box">
+                      <div class="min-w-[220px]">
+                        <div class="font-bold text-slate-900 leading-tight">Praktikum Akuntansi Perusahaan Jasa & Dagang</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Modul 8: Siklus Akuntansi & Jurnal Penyesuaian</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="font-bold text-slate-800">XII AKL 1</span></td>
+                  <td class="font-mono">36 Siswa</td>
+                  <td>
+                    <div class="w-28 sm:w-32">
+                      <div class="flex justify-between text-[10px] text-slate-500 font-bold mb-1">
+                        <span>85% Tuntas</span>
+                      </div>
+                      <div class="w-full bg-slate-100 rounded-full h-1.5">
+                        <div class="bg-lms-primary h-1.5 rounded-full" style="width: 85%"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="font-bold text-slate-900 font-mono">90.2</span> <span class="text-[10px] text-emerald-600 font-bold">(A)</span></td>
+                  <td><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">AKTIF MENGAJAR</span></td>
+                  <td class="text-right">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button onclick="switchInstructorView('grades')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-orange-50 hover:text-lms-primary flex items-center justify-center text-xs text-slate-600 transition" title="Lihat Leger">
+                        <i class="fa-solid fa-list-check"></i>
+                      </button>
+                      <button onclick="switchInstructorView('cbt')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-center text-xs text-slate-600 transition" title="Kelola CBT">
+                        <i class="fa-solid fa-laptop-code"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=120" alt="Thumb" class="course-thumb-box">
+                      <div class="min-w-[220px]">
+                        <div class="font-bold text-slate-900 leading-tight">Praktikum Akuntansi Perusahaan Dagang</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Modul 7: Neraca Saldo & Penutupan Buku</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="font-bold text-slate-800">XII AKL 2</span></td>
+                  <td class="font-mono">35 Siswa</td>
+                  <td>
+                    <div class="w-28 sm:w-32">
+                      <div class="flex justify-between text-[10px] text-slate-500 font-bold mb-1">
+                        <span>78% Tuntas</span>
+                      </div>
+                      <div class="w-full bg-slate-100 rounded-full h-1.5">
+                        <div class="bg-lms-blue h-1.5 rounded-full" style="width: 78%"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="font-bold text-slate-900 font-mono">86.4</span> <span class="text-[10px] text-emerald-600 font-bold">(B+)</span></td>
+                  <td><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">AKTIF MENGAJAR</span></td>
+                  <td class="text-right">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button onclick="switchInstructorView('grades')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-orange-50 hover:text-lms-primary flex items-center justify-center text-xs text-slate-600 transition">
+                        <i class="fa-solid fa-list-check"></i>
+                      </button>
+                      <button onclick="switchInstructorView('cbt')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-center text-xs text-slate-600 transition">
+                        <i class="fa-solid fa-laptop-code"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=120" alt="Thumb" class="course-thumb-box">
+                      <div class="min-w-[220px]">
+                        <div class="font-bold text-slate-900 leading-tight">Komputer Akuntansi (MYOB & Spreadsheet)</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Modul 5: Setup Database & Rekonsiliasi Bank</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="font-bold text-slate-800">XI AKL 1</span></td>
+                  <td class="font-mono">36 Siswa</td>
+                  <td>
+                    <div class="w-28 sm:w-32">
+                      <div class="flex justify-between text-[10px] text-slate-500 font-bold mb-1">
+                        <span>92% Tuntas</span>
+                      </div>
+                      <div class="w-full bg-slate-100 rounded-full h-1.5">
+                        <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 92%"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="font-bold text-slate-900 font-mono">88.9</span> <span class="text-[10px] text-emerald-600 font-bold">(A)</span></td>
+                  <td><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">AKTIF MENGAJAR</span></td>
+                  <td class="text-right">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button onclick="switchInstructorView('grades')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-orange-50 hover:text-lms-primary flex items-center justify-center text-xs text-slate-600 transition">
+                        <i class="fa-solid fa-list-check"></i>
+                      </button>
+                      <button onclick="switchInstructorView('cbt')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 flex items-center justify-center text-xs text-slate-600 transition">
+                        <i class="fa-solid fa-laptop-code"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- LOWER GRID: Submissions Feed + Schedule -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Pengumpulan CBT -->
+          <div class="lg:col-span-7 lms-panel-card">
+            <div class="lms-panel-header">
+              <div>
+                <h3 class="font-extrabold text-lms-secondary text-sm">Pengumpulan CBT & Tugas Terbaru</h3>
+                <p class="text-[11px] text-slate-400">Skoring instan otomatis oleh sistem CBT Sinarsip</p>
+              </div>
+              <a href="javascript:void(0)" onclick="switchInstructorView('grades')" class="text-xs font-bold text-lms-primary hover:underline">
+                Semua Nilai &rarr;
+              </a>
+            </div>
+
+            <div class="divide-y divide-slate-100 text-xs">
+              
+              <div class="p-3.5 sm:p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=100" class="w-9 h-9 rounded-full object-cover shrink-0">
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-800 truncate">Bagus Permadi</div>
+                    <div class="text-[11px] text-slate-400 truncate">XII AKL 1 • CBT Praktikum Siklus Akuntansi & Jurnal</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0 pl-2">
+                  <span class="font-mono font-bold text-emerald-600 text-sm">92 / 100</span>
+                  <span class="block text-[10px] text-slate-400">06:49 WIB</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 sm:p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" class="w-9 h-9 rounded-full object-cover shrink-0">
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-800 truncate">Aditya Pratama</div>
+                    <div class="text-[11px] text-slate-400 truncate">XII AKL 1 • CBT Praktikum Siklus Akuntansi & Jurnal</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0 pl-2">
+                  <span class="font-mono font-bold text-emerald-600 text-sm">88 / 100</span>
+                  <span class="block text-[10px] text-slate-400">06:54 WIB</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 sm:p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" class="w-9 h-9 rounded-full object-cover shrink-0">
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-800 truncate">Dewi Anggraini</div>
+                    <div class="text-[11px] text-slate-400 truncate">XII AKL 1 • CBT Praktikum Siklus Akuntansi & Jurnal</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0 pl-2">
+                  <span class="font-mono font-bold text-emerald-600 text-sm">96 / 100</span>
+                  <span class="block text-[10px] text-slate-400">07:02 WIB</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Agenda Mengajar -->
+          <div class="lg:col-span-5 lms-panel-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-lms-secondary text-sm">Agenda Mengajar Hari Ini</h3>
+                <span class="text-[10px] font-mono font-bold bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full">
+                  Rabu, 04 Nov 2026
+                </span>
+              </div>
+
+              <div class="space-y-3 pt-3">
+                
+                <div class="p-3.5 rounded-xl bg-orange-50/70 border border-orange-200 text-xs space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900">Praktikum Akuntansi Perusahaan Jasa & Dagang</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">SEDANG BERJALAN</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500">Kelas XII AKL 1 • Lab Komputer Akuntansi 1</div>
+                  <div class="font-mono text-xs font-bold text-orange-700">07:00 - 09:15 WIB</div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900">Komputer Akuntansi (MYOB)</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">BERIKUTNYA</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500">Kelas XI AKL 1 • Lab Mini Bank</div>
+                  <div class="font-mono text-xs font-bold text-slate-700">09:30 - 11:45 WIB</div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Total: 8 Jam Pelajaran</span>
+              <button onclick="showToast('Presensi mengajar guru tervalidasi.', 'success')" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition flex items-center gap-1.5 shadow-2xs">
+                <i class="fa-solid fa-fingerprint"></i>
+                <span>Presensi Kelas</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 2: KELAS & MATA PELAJARAN DETAIL -->
+      <!-- ======================================================== -->
+      <div id="sec-courses" class="instructor-section hidden space-y-6">
+        <div class="lms-panel-card p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-6">
+            <div>
+              <h2 class="text-xl font-extrabold text-lms-secondary">Rombongan Belajar & Silabus</h2>
+              <p class="text-xs text-slate-400">Pengelolaan materi kejuruan Kurikulum Merdeka</p>
+            </div>
+            <button onclick="openCreateExamModal()" class="btn-lms-primary">
+              <i class="fa-solid fa-plus text-xs"></i> Tambah Silabus
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            
+            <div class="p-5 rounded-2xl border border-slate-200 bg-white hover:border-orange-300 transition space-y-3.5">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center font-extrabold text-base shrink-0">
+                    AKL
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-slate-900 text-sm">Praktikum Akuntansi Perusahaan Jasa & Dagang</h4>
+                    <p class="text-xs text-slate-400">Kelas XII AKL 1 • 36 Siswa</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Kurikulum Merdeka</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Capaian: Menganalisis bukti transaksi, penyusunan jurnal umum & khusus, neraca lajur, dan penyusunan laporan keuangan.
+              </p>
+              <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+                <span class="font-mono font-bold text-slate-700">12 Modul • 4 Tugas</span>
+                <button onclick="switchInstructorView('cbt')" class="font-bold text-lms-primary hover:underline">Kelola CBT &rarr;</button>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-200 bg-white hover:border-orange-300 transition space-y-3.5">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-extrabold text-base shrink-0">
+                    AKL
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-slate-900 text-sm">Komputer Akuntansi (MYOB & Spreadsheet)</h4>
+                    <p class="text-xs text-slate-400">Kelas XII AKL 2 • 35 Siswa</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Kurikulum Merdeka</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Capaian: Pengoperasian MYOB Accounting v19, setup chart of accounts, pembuatan kartu piutang/utang, dan rekonsiliasi kas bank.
+              </p>
+              <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+                <span class="font-mono font-bold text-slate-700">10 Modul • 3 Tugas</span>
+                <button onclick="switchInstructorView('cbt')" class="font-bold text-lms-primary hover:underline">Kelola CBT &rarr;</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 3: BANK SOAL & CBT ONLINE -->
+      <!-- ======================================================== -->
+      <div id="sec-cbt" class="instructor-section hidden space-y-6">
+        <div class="lms-panel-card p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-6">
+            <div>
+              <h2 class="text-xl font-extrabold text-lms-secondary">Bank Soal & CBT Online</h2>
+              <p class="text-xs text-slate-400">Paket soal evaluasi kompetensi, token pengerjaan, dan autosave cloud</p>
+            </div>
+            <button onclick="openCreateExamModal()" class="btn-lms-primary">
+              <i class="fa-solid fa-plus text-xs"></i> Buat Paket Soal Baru
+            </button>
+          </div>
+
+          <div class="space-y-4 text-xs">
+            
+            <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">SEDANG BERLANGSUNG</span>
+                  <span class="text-slate-400 font-mono">Token: AKL-2026</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Penilaian Akhir Semester: Praktikum Akuntansi Lembaga & Keuangan</h4>
+                <p class="text-slate-500">20 Soal Pilihan Ganda • Durasi: 90 Menit • Autosave Aktif</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+                <a href="/dashboard" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition flex items-center gap-1.5 shadow-2xs">
+                  <i class="fa-solid fa-eye"></i> Pratinjau Siswa
+                </a>
+                <button onclick="showToast('Sesi token berhasil di-refresh.', 'info')" class="px-3 py-2 border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 rounded-xl font-bold transition">
+                  Reset Token
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">DRAFT TERSIMPAN</span>
+                  <span class="text-slate-400 font-mono">Token: SQL-2026</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Kuis Tengah Semester: Normalisasi & SQL Query</h4>
+                <p class="text-slate-500">15 Pilihan Ganda • 5 Esai • Dijadwalkan pekan depan</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+                <button onclick="showToast('Paket soal kuis telah dipublikasikan ke siswa!', 'success')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold transition">
+                  Publikasikan
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 4: LEGER NILAI KURIKULUM MERDEKA -->
+      <!-- ======================================================== -->
+      <div id="sec-grades" class="instructor-section hidden space-y-6">
+        <div class="lms-panel-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-xl font-extrabold text-lms-secondary">Leger Nilai (Kurikulum Merdeka)</h2>
+              <p class="text-xs text-slate-400">Rekapitulasi nilai tugas, praktikum, UTS, dan UAS CBT otomatis</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="showToast('Mengunduh Leger Nilai format Excel (.xlsx)...', 'success')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
+                <i class="fa-solid fa-file-excel"></i> Ekspor Excel
+              </button>
+              <button onclick="showToast('Menyiapkan dokumen cetak rapor PDF...', 'info')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
+                <i class="fa-solid fa-file-pdf"></i> Cetak PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Table of Grades -->
+          <div class="overflow-x-auto custom-scroll">
+            <table class="lms-table">
+              <thead>
+                <tr>
+                  <th>NISN</th>
+                  <th>Nama Siswa</th>
+                  <th>Kelas</th>
+                  <th>Kehadiran</th>
+                  <th>Tugas</th>
+                  <th>UH</th>
+                  <th>UTS</th>
+                  <th>UAS (CBT)</th>
+                  <th>Nilai Akhir</th>
+                  <th>Predikat</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-mono">0058291042</td>
+                  <td class="font-bold text-slate-900 whitespace-nowrap">Bagus Permadi</td>
+                  <td>XII AKL 1</td>
+                  <td><span class="text-emerald-600 font-bold">100%</span></td>
+                  <td>90</td>
+                  <td>88</td>
+                  <td>92</td>
+                  <td>90</td>
+                  <td class="font-bold text-slate-900 font-mono">90.2</td>
+                  <td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800">A</span></td>
+                  <td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">TUNTAS</span></td>
+                </tr>
+                <tr>
+                  <td class="font-mono">0058291043</td>
+                  <td class="font-bold text-slate-900 whitespace-nowrap">Aditya Pratama</td>
+                  <td>XII AKL 1</td>
+                  <td><span class="text-emerald-600 font-bold">96%</span></td>
+                  <td>85</td>
+                  <td>82</td>
+                  <td>88</td>
+                  <td>84</td>
+                  <td class="font-bold text-slate-900 font-mono">85.1</td>
+                  <td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">B+</span></td>
+                  <td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">TUNTAS</span></td>
+                </tr>
+                <tr>
+                  <td class="font-mono">0058291044</td>
+                  <td class="font-bold text-slate-900 whitespace-nowrap">Dewi Anggraini</td>
+                  <td>XII AKL 1</td>
+                  <td><span class="text-emerald-600 font-bold">98%</span></td>
+                  <td>92</td>
+                  <td>90</td>
+                  <td>94</td>
+                  <td>92</td>
+                  <td class="font-bold text-slate-900 font-mono">92.4</td>
+                  <td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800">A</span></td>
+                  <td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">TUNTAS</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 5: PRESENSI GPS GEOFENCE SISWA -->
+      <!-- ======================================================== -->
+      <div id="sec-attendance" class="instructor-section hidden space-y-6">
+        <div class="lms-panel-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-xl font-extrabold text-lms-secondary">Pantauan Presensi GPS Geofence Siswa</h2>
+              <p class="text-xs text-slate-400">Radius toleransi sekolah 80 meter • Validasi satelit real-time</p>
+            </div>
+            <a href="/dashboard" class="btn-lms-primary text-xs">
+              <i class="fa-solid fa-map-location-dot"></i> Buka Peta Simulator
+            </a>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="text-xs font-bold text-orange-400">Gerbang Utama Kampus Sekolah</span>
+              <span class="text-[10px] font-mono bg-white/10 px-2.5 py-0.5 rounded text-slate-300">Lat: -8.3650, Lng: 113.4750</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Algoritma geodesik Haversine aktif. Presensi di luar radius 80 meter ditolak otomatis oleh sistem.
+            </p>
+            <div class="pt-2 flex items-center gap-4 text-xs flex-wrap">
+              <span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> 324 Siswa Hadir Valid</span>
+              <span class="text-amber-400 font-bold"><i class="fa-solid fa-clock"></i> 11 Siswa Terlambat</span>
+              <span class="text-emerald-300 font-bold"><i class="fa-solid fa-shield"></i> Anti-Fake GPS Aktif</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 6: JADWAL MENGAJAR GURU -->
+      <!-- ======================================================== -->
+      <div id="sec-schedule" class="instructor-section hidden space-y-6">
+        
+        <!-- Header & Action -->
+        <div class="lms-panel-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-xl font-black text-lms-secondary">Jadwal Mengajar & Praktikum Guru</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-700 font-mono">24 JP / Minggu</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Tahun Ajaran 2026/2027 Semester Ganjil • Akuntansi Keuangan Lembaga (AKL)</p>
+            </div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <button onclick="showToast('Jadwal PDF berhasil diunduh ke perangkat Anda.', 'success')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-file-pdf text-rose-500"></i>
+                <span>Unduh Jadwal PDF</span>
+              </button>
+              <button onclick="showToast('Jadwal berhasil disinkronkan dengan Google Calendar!', 'success')" class="btn-lms-primary text-xs flex items-center gap-1.5">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span>Sinkronkan Kalender</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Banner Mengajar Hari Ini -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-indigo-950 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400 text-xl shrink-0">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-orange-400 uppercase tracking-wider">Sesi Hari Ini (Rabu, 04 Nov 2026)</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-white mt-0.5">Praktikum Akuntansi Perusahaan Jasa & Dagang • XII AKL 1</h3>
+                <p class="text-xs text-slate-300">Pukul 07.15 - 11.45 WIB (4 Jam Pelajaran) • Lokasi: Lab Komputer Akuntansi 1</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="switchInstructorView('attendance')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-user-check"></i>
+                <span>Buka Presensi Kelas</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Day Filter Buttons -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 pt-2">
+            <button onclick="filterScheduleDay('all', this)" class="schedule-day-btn px-4 py-2 rounded-xl text-xs font-bold bg-orange-500 text-white transition shrink-0">
+              Semua Hari (Senin - Jumat)
+            </button>
+            <button onclick="filterScheduleDay('senin', this)" class="schedule-day-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0">
+              Senin
+            </button>
+            <button onclick="filterScheduleDay('selasa', this)" class="schedule-day-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0">
+              Selasa
+            </button>
+            <button onclick="filterScheduleDay('rabu', this)" class="schedule-day-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0">
+              Rabu (Hari Ini)
+            </button>
+            <button onclick="filterScheduleDay('kamis', this)" class="schedule-day-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0">
+              Kamis
+            </button>
+            <button onclick="filterScheduleDay('jumat', this)" class="schedule-day-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0">
+              Jumat
+            </button>
+          </div>
+
+          <!-- Timetable Cards List -->
+          <div class="space-y-3 pt-2" id="schedule-cards-container">
+            
+            <!-- Senin Card -->
+            <div class="schedule-card p-4 rounded-2xl border border-slate-200 bg-white hover:border-orange-300 transition flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-day="senin">
+              <div class="flex items-start sm:items-center gap-4">
+                <div class="w-14 h-14 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex flex-col items-center justify-center shrink-0">
+                  <span class="text-[10px] font-extrabold uppercase">SENIN</span>
+                  <span class="text-sm font-black font-mono">07.15</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="text-sm font-black text-slate-800">Praktikum Akuntansi Lembaga / Instansi Pemerintah</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-700">XII AKL 1</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 font-mono">4 JP (07.15 - 10.30)</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1 flex items-center gap-3 flex-wrap">
+                    <span><i class="fa-solid fa-door-open text-slate-400 mr-1"></i> Lab Komputer Akuntansi 1 (Lantai 2)</span>
+                    <span><i class="fa-solid fa-users text-slate-400 mr-1"></i> 36 Siswa</span>
+                    <span class="text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i> Selesai Dilaksanakan</span>
+                  </p>
+                </div>
+              </div>
+              <button onclick="showToast('Membuka jurnal mengajar materi Senin...', 'info')" class="px-3.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition self-stretch md:self-auto">
+                Lihat Jurnal Mengajar
+              </button>
+            </div>
+
+            <!-- Selasa Card -->
+            <div class="schedule-card p-4 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 transition flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-day="selasa">
+              <div class="flex items-start sm:items-center gap-4">
+                <div class="w-14 h-14 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex flex-col items-center justify-center shrink-0">
+                  <span class="text-[10px] font-extrabold uppercase">SELASA</span>
+                  <span class="text-sm font-black font-mono">08.00</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="text-sm font-black text-slate-800">Komputer Akuntansi (MYOB Accounting v19 & Spreadsheet)</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">XI AKL 2</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 font-mono">4 JP (08.00 - 11.45)</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1 flex items-center gap-3 flex-wrap">
+                    <span><i class="fa-solid fa-door-open text-slate-400 mr-1"></i> Lab Mini Bank & Akuntansi (Lantai 1)</span>
+                    <span><i class="fa-solid fa-users text-slate-400 mr-1"></i> 36 Siswa</span>
+                    <span class="text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i> Selesai Dilaksanakan</span>
+                  </p>
+                </div>
+              </div>
+              <button onclick="showToast('Membuka jurnal mengajar materi Selasa...', 'info')" class="px-3.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition self-stretch md:self-auto">
+                Lihat Jurnal Mengajar
+              </button>
+            </div>
+
+            <!-- Rabu Card (Aktif Hari Ini) -->
+            <div class="schedule-card p-4 rounded-2xl border-2 border-orange-400 bg-orange-50/20 hover:border-orange-500 transition flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-day="rabu">
+              <div class="flex items-start sm:items-center gap-4">
+                <div class="w-14 h-14 rounded-xl bg-orange-500 text-white flex flex-col items-center justify-center shrink-0 shadow-md shadow-orange-500/20">
+                  <span class="text-[10px] font-black uppercase">RABU</span>
+                  <span class="text-sm font-black font-mono">07.15</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="text-sm font-black text-slate-800">Praktikum Akuntansi Perusahaan Jasa & Dagang Lanjutan</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500 text-white">XII AKL 1</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 animate-pulse font-mono">Sedang Berlangsung</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1 flex items-center gap-3 flex-wrap font-medium">
+                    <span><i class="fa-solid fa-door-open text-orange-500 mr-1"></i> Lab Komputer Akuntansi 1 (Lantai 2)</span>
+                    <span><i class="fa-solid fa-clock text-slate-400 mr-1"></i> 07.15 - 11.45 WIB</span>
+                    <span><i class="fa-solid fa-users text-slate-400 mr-1"></i> 36 Siswa</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 self-stretch md:self-auto">
+                <button onclick="openCreateExamModal()" class="btn-lms-primary text-xs flex-1 md:flex-initial">
+                  <i class="fa-solid fa-play"></i> Mulai Ujian CBT
+                </button>
+              </div>
+            </div>
+
+            <!-- Kamis Card -->
+            <div class="schedule-card p-4 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 transition flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-day="kamis">
+              <div class="flex items-start sm:items-center gap-4">
+                <div class="w-14 h-14 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex flex-col items-center justify-center shrink-0">
+                  <span class="text-[10px] font-extrabold uppercase">KAMIS</span>
+                  <span class="text-sm font-black font-mono">09.30</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="text-sm font-black text-slate-800">Administrasi Pajak & Pelaporan SPT Elektronik</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">XII AKL 2</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 font-mono">4 JP (09.30 - 13.00)</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1 flex items-center gap-3 flex-wrap">
+                    <span><i class="fa-solid fa-door-open text-slate-400 mr-1"></i> Ruang Teori Akuntansi Lembaga</span>
+                    <span><i class="fa-solid fa-users text-slate-400 mr-1"></i> 36 Siswa</span>
+                    <span class="text-slate-400"><i class="fa-regular fa-clock mr-1"></i> Jadwal Esok Hari</span>
+                  </p>
+                </div>
+              </div>
+              <button onclick="showToast('Materi ajar Kamis telah siap di modul.', 'info')" class="px-3.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition self-stretch md:self-auto">
+                Siapkan Modul & Soal
+              </button>
+            </div>
+
+            <!-- Jumat Card -->
+            <div class="schedule-card p-4 rounded-2xl border border-slate-200 bg-white hover:border-purple-300 transition flex flex-col md:flex-row items-start md:items-center justify-between gap-4" data-day="jumat">
+              <div class="flex items-start sm:items-center gap-4">
+                <div class="w-14 h-14 rounded-xl bg-purple-50 border border-purple-200 text-purple-600 flex flex-col items-center justify-center shrink-0">
+                  <span class="text-[10px] font-extrabold uppercase">JUMAT</span>
+                  <span class="text-sm font-black font-mono">07.00</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="text-sm font-black text-slate-800">Produk Kreatif & Kewirausahaan (Jasa Akuntansi & Keuangan)</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">XII AKL 1 & 2</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 font-mono">4 JP (07.00 - 10.30)</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1 flex items-center gap-3 flex-wrap">
+                    <span><i class="fa-solid fa-door-open text-slate-400 mr-1"></i> Aula Keuangan / Inkubator Bisnis</span>
+                    <span><i class="fa-solid fa-users text-slate-400 mr-1"></i> 72 Siswa</span>
+                    <span class="text-purple-600 font-semibold"><i class="fa-solid fa-award mr-1"></i> Sesi Portofolio LSP-P1</span>
+                  </p>
+                </div>
+              </div>
+              <button onclick="showToast('Membuka daftar rubrik portofolio siswa...', 'info')" class="px-3.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition self-stretch md:self-auto">
+                Rubrik Portofolio
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 8: PENGUMUMAN KELAS & SEKOLAH -->
+      <!-- ======================================================== -->
+      <div id="sec-announcements" class="instructor-section hidden space-y-6">
+        
+        <!-- Header & Action -->
+        <div class="lms-panel-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-xl font-black text-lms-secondary">Siaran Pengumuman Kelas & Ujian</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Push Notifikasi Aktif</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Pengumuman langsung diterima siswa di aplikasi HP & Portal Sinarsip</p>
+            </div>
+            <button onclick="openCreateAnnouncementModal()" class="btn-lms-primary text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i>
+              <span>Buat Pengumuman Baru</span>
+            </button>
+          </div>
+
+          <!-- 3 Kartu Metrik Ringkas -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400 uppercase">Pengumuman Aktif</div>
+                <div class="text-xl font-black text-slate-800 font-mono mt-0.5">3 Siaran</div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center">
+                <i class="fa-solid fa-bullhorn text-sm"></i>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400 uppercase">Tingkat Keterbacaan</div>
+                <div class="text-xl font-black text-emerald-600 font-mono mt-0.5">94.2%</div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <i class="fa-solid fa-eye text-sm"></i>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400 uppercase">Target Siswa Terjangkau</div>
+                <div class="text-xl font-black text-indigo-600 font-mono mt-0.5">340 Siswa</div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <i class="fa-solid fa-users-viewfinder text-sm"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daftar Pengumuman -->
+          <div class="space-y-4 pt-2" id="announcements-list-container">
+            
+            <!-- Pengumuman 1 (Pinned) -->
+            <div class="p-5 rounded-2xl border-2 border-orange-200 bg-orange-50/30 space-y-3">
+              <div class="flex items-start justify-between gap-3 flex-wrap">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-500 text-white flex items-center gap-1">
+                    <i class="fa-solid fa-thumbtack text-[9px]"></i> Disematkan (Pinned)
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Penilaian Harian CBT</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Sasaran: XII AKL 1 & XII AKL 2</span>
+                </div>
+                <div class="text-[11px] text-slate-400 font-mono">
+                  <i class="fa-regular fa-clock mr-1"></i> Hari ini, 07:00 WIB
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">
+                  Persiapan Ujian CBT: Praktikum Akuntansi Perusahaan Jasa, Dagang & Laporan Keuangan
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed mt-1.5">
+                  Diberitahukan kepada seluruh siswa kelas XII AKL 1 dan XII AKL 2 bahwa Penilaian Harian CBT Praktikum Akuntansi akan dilaksanakan hari ini. Pastikan baterai laptop dalam kondisi prima dan telah terinstal software spreadsheet / MYOB. Token ujian akan diumumkan 5 menit sebelum sesi dimulai. Fitur anti-curang peramban aktif otomatis.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-orange-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-3 text-slate-500 text-[11px]">
+                  <span class="font-bold text-emerald-600"><i class="fa-solid fa-check-double mr-1"></i> Dibaca: 69 / 72 Siswa (95.8%)</span>
+                  <span>•</span>
+                  <span><i class="fa-solid fa-paperclip mr-1"></i> 1 Lampiran: <a href="javascript:void(0)" onclick="showToast('Mengunduh Kisi_Kisi_Akuntansi.pdf...', 'info')" class="text-orange-600 font-bold hover:underline">Kisi_Kisi_Akuntansi.pdf</a></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="showToast('Notifikasi pengingat ujian telah dikirim ulang ke HP siswa.', 'success')" class="px-3 py-1.5 rounded-lg bg-orange-100 text-orange-700 font-bold text-[11px] hover:bg-orange-200 transition">
+                    <i class="fa-solid fa-paper-plane mr-1"></i> Kirim Ulang Pengingat
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pengumuman 2 -->
+            <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-3">
+              <div class="flex items-start justify-between gap-3 flex-wrap">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">Tugas Praktik</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Sasaran: XI AKL 1</span>
+                </div>
+                <div class="text-[11px] text-slate-400 font-mono">
+                  <i class="fa-regular fa-clock mr-1"></i> Kemarin, 13:45 WIB
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">
+                  Pengumpulan File Rekonsiliasi Bank & Neraca Saldo PT Sejahtera Medika
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed mt-1.5">
+                  Batas akhir pengumpulan berkas kertas kerja akuntansi (PDF + spreadsheet .xlsx) paling lambat hari Jumat, 06 November 2026 pukul 23.59 WIB melalui portal tugas Sinarsip. Siswa yang mengalami kendala selisih saldo silakan berkonsultasi via menu Pesan Siswa.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-3 text-slate-500 text-[11px]">
+                  <span class="font-bold text-emerald-600"><i class="fa-solid fa-check-double mr-1"></i> Dibaca: 34 / 36 Siswa (94.4%)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="showToast('Membuka lembar tugas masuk siswa...', 'info')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-[11px] hover:bg-slate-200 transition">
+                    Lihat Submisi Tugas (28 Masuk)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pengumuman 3 -->
+            <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-3">
+              <div class="flex items-start justify-between gap-3 flex-wrap">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Kunjungan Industri</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Sasaran: Semua Siswa Jurusan AKL</span>
+                </div>
+                <div class="text-[11px] text-slate-400 font-mono">
+                  <i class="fa-regular fa-clock mr-1"></i> 02 Nov 2026
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">
+                  Kuliah Praktisi Perbankan: Digital Banking & Otomasi Akuntansi Keuangan
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed mt-1.5">
+                  Hari Sabtu ini akan diadakan sesi berbagi industri bersama Kantor Akuntan Publik & Praktisi Bank Syariah di Lab Akuntansi 1. Seluruh siswa AKL wajib hadir tepat waktu.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-3 text-slate-500 text-[11px]">
+                  <span class="font-bold text-emerald-600"><i class="fa-solid fa-check-double mr-1"></i> Dibaca: 142 Siswa</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 9: PESAN & KONSULTASI SISWA -->
+      <!-- ======================================================== -->
+      <div id="sec-messages" class="instructor-section hidden space-y-6">
+        
+        <div class="lms-panel-card p-0 overflow-hidden bg-white">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[620px]">
+            
+            <!-- LEFT COLUMN: DAFTAR KONTAK SISWA (4 Cols) -->
+            <div class="lg:col-span-4 border-r border-slate-200 flex flex-col h-full bg-slate-50/50">
+              
+              <!-- Search & Header Kontak -->
+              <div class="p-4 border-b border-slate-200 bg-white space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-base font-black text-lms-secondary">Konsultasi Siswa</h3>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">2 Baru</span>
+                  </div>
+                  <button onclick="showToast('Menyegarkan daftar pesan masuk...', 'info')" class="text-slate-400 hover:text-slate-600 text-xs" title="Refresh Pesan">
+                    <i class="fa-solid fa-rotate-right"></i>
+                  </button>
+                </div>
+                <div class="relative">
+                  <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                  <input type="text" placeholder="Cari nama siswa atau kelas..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-lms-primary">
+                </div>
+              </div>
+
+              <!-- List Kontak Siswa -->
+              <div class="flex-1 overflow-y-auto custom-scroll divide-y divide-slate-100" id="chat-contact-list">
+                
+                <!-- Contact 1: Ahmad Fauzi (Aktif) -->
+                <div onclick="selectChatContact('fauzi', this)" class="chat-contact-item p-3.5 sm:p-4 bg-orange-50/60 border-l-4 border-orange-500 cursor-pointer transition flex items-start gap-3">
+                  <div class="relative shrink-0">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=120" class="w-11 h-11 rounded-full object-cover">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500 border-2 border-white absolute bottom-0 right-0"></span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                      <h4 class="text-xs font-black text-slate-900 truncate">Ahmad Fauzi</h4>
+                      <span class="text-[10px] font-mono font-bold text-orange-600 shrink-0">08:12</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 font-medium truncate">XII AKL 1 • NISN: 0067823912</div>
+                    <p class="text-xs text-slate-700 truncate mt-1 font-semibold">Pak, untuk tugas jurnal penyesuaian persediaan sudah benar?</p>
+                  </div>
+                </div>
+
+                <!-- Contact 2: Siti Nurhaliza -->
+                <div onclick="selectChatContact('siti', this)" class="chat-contact-item p-3.5 sm:p-4 hover:bg-slate-100/70 cursor-pointer transition flex items-start gap-3">
+                  <div class="relative shrink-0">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=120" class="w-11 h-11 rounded-full object-cover">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500 border-2 border-white absolute bottom-0 right-0"></span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                      <h4 class="text-xs font-bold text-slate-900 truncate">Siti Nurhaliza</h4>
+                      <span class="text-[10px] font-mono text-slate-400 shrink-0">07:45</span>
+                    </div>
+                    <div class="text-[11px] text-slate-400 truncate">XII AKL 2 • NISN: 0068112344</div>
+                    <p class="text-xs text-slate-500 truncate mt-1">Terima kasih pak, laporan laba rugi sudah balance.</p>
+                  </div>
+                </div>
+
+                <!-- Contact 3: Budi Santoso -->
+                <div onclick="selectChatContact('budi', this)" class="chat-contact-item p-3.5 sm:p-4 hover:bg-slate-100/70 cursor-pointer transition flex items-start gap-3">
+                  <div class="relative shrink-0">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120" class="w-11 h-11 rounded-full object-cover">
+                    <span class="w-3 h-3 rounded-full bg-slate-300 border-2 border-white absolute bottom-0 right-0"></span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                      <h4 class="text-xs font-bold text-slate-900 truncate">Budi Santoso</h4>
+                      <span class="text-[10px] font-mono text-slate-400 shrink-0">Kemarin</span>
+                    </div>
+                    <div class="text-[11px] text-slate-400 truncate">XI AKL 1 • NISN: 0072391028</div>
+                    <p class="text-xs text-slate-500 truncate mt-1">Pak izin bertanya jadwal remidi presensi GPS hari Kamis...</p>
+                  </div>
+                </div>
+
+                <!-- Contact 4: Rangga Pratama -->
+                <div onclick="selectChatContact('rangga', this)" class="chat-contact-item p-3.5 sm:p-4 hover:bg-slate-100/70 cursor-pointer transition flex items-start gap-3">
+                  <div class="relative shrink-0">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=120" class="w-11 h-11 rounded-full object-cover">
+                    <span class="w-3 h-3 rounded-full bg-slate-300 border-2 border-white absolute bottom-0 right-0"></span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                      <h4 class="text-xs font-bold text-slate-900 truncate">Rangga Pratama</h4>
+                      <span class="text-[10px] font-mono text-slate-400 shrink-0">Kemarin</span>
+                    </div>
+                    <div class="text-[11px] text-slate-400 truncate">X PPLG • NISN: 0081293012</div>
+                    <p class="text-xs text-slate-500 truncate mt-1">Pak link materi dasar algoritma pemrograman belum bisa dibuka...</p>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: CHAT WINDOW AKTIF (8 Cols) -->
+            <div class="lg:col-span-8 flex flex-col h-full bg-white">
+              
+              <!-- Chat Active Header -->
+              <div class="p-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-white">
+                <div class="flex items-center gap-3">
+                  <div class="relative">
+                    <img id="chat-header-avatar" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=120" class="w-10 h-10 rounded-full object-cover">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute bottom-0 right-0"></span>
+                  </div>
+                  <div>
+                    <h4 id="chat-header-name" class="text-sm font-extrabold text-lms-secondary">Ahmad Fauzi</h4>
+                    <p id="chat-header-sub" class="text-[11px] text-slate-500 font-medium">Siswa XII AKL 1 • Sedang Online di Aplikasi Siswa</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="showToast('Memuat rekap nilai dan presensi Ahmad Fauzi...', 'info')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+                    <i class="fa-solid fa-chart-simple mr-1"></i> Lihat Rapor Siswa
+                  </button>
+                </div>
+              </div>
+
+              <!-- Chat Messages Scroll Area -->
+              <div id="chat-messages-container" class="flex-1 p-5 overflow-y-auto custom-scroll space-y-4 bg-slate-50/30 max-h-[440px]">
+                
+                <!-- Tanggal Divider -->
+                <div class="flex items-center justify-center">
+                  <span class="px-3 py-1 rounded-full text-[10px] font-bold bg-slate-200/80 text-slate-600 font-mono">
+                    Hari Ini • 04 November 2026
+                  </span>
+                </div>
+
+                <!-- Message 1: Siswa -->
+                <div class="flex items-start gap-3 max-w-[85%]">
+                  <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=120" class="w-8 h-8 rounded-full object-cover shrink-0 mt-1">
+                  <div class="space-y-1">
+                    <div class="p-3.5 rounded-2xl rounded-tl-sm bg-white border border-slate-200 text-xs text-slate-800 shadow-2xs leading-relaxed">
+                      Selamat pagi Pak Hendro. Mohon izin bertanya, untuk tugas Praktikum Akuntansi Perusahaan Dagang bab Jurnal Penyesuaian persediaan, apakah metode ikhtisar laba/rugi yang dicatat pak?
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 pl-1">08:05 WIB</span>
+                  </div>
+                </div>
+
+                <!-- Message 2: Guru (Bpk Hendro) -->
+                <div class="flex items-start justify-end gap-3 max-w-[85%] ml-auto">
+                  <div class="space-y-1 text-right">
+                    <div class="p-3.5 rounded-2xl rounded-tr-sm bg-lms-primary text-white text-xs shadow-2xs leading-relaxed text-left">
+                      Pagi Ahmad. Betul sekali, jika pendekatan ikhtisar L/R: debit ikhtisar L/R dan kredit persediaan awal, lalu debit persediaan akhir dan kredit ikhtisar L/R ya.
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 pr-1">08:09 WIB • Dibaca</span>
+                  </div>
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250" class="w-8 h-8 rounded-full object-cover shrink-0 mt-1 border border-orange-500">
+                </div>
+
+                <!-- Message 3: Siswa -->
+                <div class="flex items-start gap-3 max-w-[85%]">
+                  <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=120" class="w-8 h-8 rounded-full object-cover shrink-0 mt-1">
+                  <div class="space-y-1">
+                    <div class="p-3.5 rounded-2xl rounded-tl-sm bg-white border border-slate-200 text-xs text-slate-800 shadow-2xs leading-relaxed">
+                      Siap pak, terima kasih banyak pencerahannya. Untuk ujian CBT nanti jam 09.00 apakah laptop kami wajib terhubung ke WiFi Lab Akuntansi 1 pak?
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 pl-1">08:12 WIB</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Chat Input Box -->
+              <div class="p-3.5 border-t border-slate-200 bg-white">
+                <form onsubmit="sendChatMessage(event)" class="flex items-center gap-2">
+                  <button type="button" onclick="showToast('Fitur lampirkan kodingan .php / .zip siap digunakan.', 'info')" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-500 hover:text-lms-primary hover:bg-orange-50 transition flex items-center justify-center shrink-0" title="Lampirkan File">
+                    <i class="fa-solid fa-paperclip text-xs"></i>
+                  </button>
+                  <input type="text" id="chat-input-field" placeholder="Ketik balasan untuk siswa (contoh: Iya Ahmad, gunakan akun riil di Lab-AKL-1)..." required class="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-lms-primary">
+                  <button type="submit" class="px-4 py-2.5 rounded-xl bg-lms-primary text-white font-bold text-xs hover:bg-orange-600 transition shrink-0 flex items-center gap-1.5 shadow-xs">
+                    <span>Kirim</span>
+                    <i class="fa-solid fa-paper-plane text-[11px]"></i>
+                  </button>
+                </form>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: CETAK RAPORT SISWA (WALI KELAS)                    -->
+      <!-- ======================================================== -->
+      <div id="sec-raport" class="instructor-section hidden space-y-4">
+        <!-- 3 KPI Cards Raport -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Rombel Kelas</span>
+              <div class="text-xl font-extrabold text-slate-900 mt-1">XII AKL 1</div>
+              <span class="text-[11px] font-bold text-blue-600">36 Siswa Terdaftar</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Status Leger Nilai</span>
+              <div class="text-xl font-extrabold text-emerald-600 mt-1">100% Lengkap</div>
+              <span class="text-[11px] font-bold text-emerald-600">Semua Guru Mapel Input</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="check-circle" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">KKTP Kelulusan</span>
+              <div class="text-xl font-extrabold text-slate-900 mt-1 font-mono">75.0</div>
+              <span class="text-[11px] font-bold text-slate-500">Standar Kelulusan</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toolbar & Tabel Raport -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs space-y-4">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="printRaportSiswa('Seluruh Siswa XII AKL 1', 'MASSAL-36', 'XII AKL 1')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>Cetak Raport Massal (1 Rombel)</span>
+              </button>
+              <button type="button" onclick="exportAttendanceExcel()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+                <span>Ekspor Leger Nilai</span>
+              </button>
+            </div>
+            <div class="text-xs font-semibold text-slate-500">
+              Tahun Ajaran: <span class="font-bold text-slate-800">2026/2027 Ganjil</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-xs custom-table">
+              <thead>
+                <tr class="bg-blue-50/70 border-b border-blue-100 text-blue-900">
+                  <th class="py-3 px-3.5 font-bold">No</th>
+                  <th class="py-3 px-3.5 font-bold">NISN</th>
+                  <th class="py-3 px-3.5 font-bold">Nama Siswa</th>
+                  <th class="py-3 px-3.5 font-bold">Kehadiran (%)</th>
+                  <th class="py-3 px-3.5 font-bold">Rata-rata NA</th>
+                  <th class="py-3 px-3.5 font-bold">Predikat</th>
+                  <th class="py-3 px-3.5 font-bold text-center">Aksi Dokumen</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="py-3 px-3.5 font-mono">01</td>
+                  <td class="py-3 px-3.5 font-mono font-bold text-blue-700">0058291042</td>
+                  <td class="py-3 px-3.5 font-bold text-slate-800">Bagus Permadi</td>
+                  <td class="py-3 px-3.5 font-bold text-emerald-600">97.2%</td>
+                  <td class="py-3 px-3.5 font-bold font-mono text-slate-900">88.6</td>
+                  <td class="py-3 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">A (Sangat Baik)</span></td>
+                  <td class="py-3 px-3.5 text-center">
+                    <button onclick="printRaportSiswa('Bagus Permadi', '0058291042', 'XII AKL 1')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] transition shadow-2xs inline-flex items-center gap-1">
+                      <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                      <span>Cetak Raport PDF</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="py-3 px-3.5 font-mono">02</td>
+                  <td class="py-3 px-3.5 font-mono font-bold text-blue-700">0058291043</td>
+                  <td class="py-3 px-3.5 font-bold text-slate-800">Ahmad Dahlan</td>
+                  <td class="py-3 px-3.5 font-bold text-emerald-600">96.5%</td>
+                  <td class="py-3 px-3.5 font-bold font-mono text-slate-900">87.2</td>
+                  <td class="py-3 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">A (Sangat Baik)</span></td>
+                  <td class="py-3 px-3.5 text-center">
+                    <button onclick="printRaportSiswa('Ahmad Dahlan', '0058291043', 'XII AKL 1')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] transition shadow-2xs inline-flex items-center gap-1">
+                      <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                      <span>Cetak Raport PDF</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="py-3 px-3.5 font-mono">03</td>
+                  <td class="py-3 px-3.5 font-mono font-bold text-blue-700">0058291044</td>
+                  <td class="py-3 px-3.5 font-bold text-slate-800">Siti Aisyah</td>
+                  <td class="py-3 px-3.5 font-bold text-emerald-600">98.0%</td>
+                  <td class="py-3 px-3.5 font-bold font-mono text-slate-900">91.4</td>
+                  <td class="py-3 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">A (Istimewa)</span></td>
+                  <td class="py-3 px-3.5 text-center">
+                    <button onclick="printRaportSiswa('Siti Aisyah', '0058291044', 'XII AKL 1')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] transition shadow-2xs inline-flex items-center gap-1">
+                      <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                      <span>Cetak Raport PDF</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="py-3 px-3.5 font-mono">04</td>
+                  <td class="py-3 px-3.5 font-mono font-bold text-blue-700">0058291045</td>
+                  <td class="py-3 px-3.5 font-bold text-slate-800">Dimas Pratama</td>
+                  <td class="py-3 px-3.5 font-bold text-emerald-600">94.8%</td>
+                  <td class="py-3 px-3.5 font-bold font-mono text-slate-900">84.0</td>
+                  <td class="py-3 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">B+ (Baik)</span></td>
+                  <td class="py-3 px-3.5 text-center">
+                    <button onclick="printRaportSiswa('Dimas Pratama', '0058291045', 'XII AKL 1')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] transition shadow-2xs inline-flex items-center gap-1">
+                      <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                      <span>Cetak Raport PDF</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: CATATAN KONSELING & KARAKTER (WALI KELAS)          -->
+      <!-- ======================================================== -->
+      <div id="sec-konseling" class="instructor-section hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3.5">
+            <h3 class="font-bold text-slate-900 text-sm">Input Catatan Wali Kelas</h3>
+            <form onsubmit="saveKonselingNotes(event)" class="space-y-3.5 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Pilih Siswa</label>
+                <select class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+                  <option>Bagus Permadi (NISN: 0058291042)</option>
+                  <option>Ahmad Dahlan (NISN: 0058291043)</option>
+                  <option>Siti Aisyah (NISN: 0058291044)</option>
+                  <option>Dimas Pratama (NISN: 0058291045)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Dimensi Profil Pelajar Pancasila</label>
+                <select class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+                  <option>Sangat Berkembang: Mandiri, Bernalar Kritis, Gotong Royong</option>
+                  <option>Berkembang Sesuai Harapan</option>
+                  <option>Mulai Berkembang</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Kegiatan Ekstrakurikuler</label>
+                <input type="text" value="Pramuka (A), Accounting & Tax Club (A)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Catatan Perkembangan Akademik & Kepribadian</label>
+                <textarea rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">Menunjukkan etos belajar tinggi pada konsentrasi Akuntansi Keuangan Lembaga (AKL). Teliti dalam praktikum siklus akuntansi dan konsisten mempertahankan disiplin presensi.</textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition">
+                Simpan Catatan ke Raport Siswa
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <h3 class="font-bold text-slate-900 text-sm">Riwayat Catatan Tersimpan (XII AKL 1)</h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs custom-table">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <th class="py-2.5 px-3">Nama Siswa</th>
+                    <th class="py-2.5 px-3">Ekskul</th>
+                    <th class="py-2.5 px-3">Catatan Wali Kelas</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-800">Bagus Permadi</td>
+                    <td class="py-2.5 px-3 font-semibold text-blue-700">Cyber Security</td>
+                    <td class="py-2.5 px-3 text-slate-600 text-[11px]">Sangat disiplin dan menguasai modul lab.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-800">Ahmad Dahlan</td>
+                    <td class="py-2.5 px-3 font-semibold text-blue-700">Robotik</td>
+                    <td class="py-2.5 px-3 text-slate-600 text-[11px]">Aktif dan kooperatif dalam sprint tim.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: DASHBOARD ADMINISTRASI TU (ADMIN TU)               -->
+      <!-- ======================================================== -->
+      <div id="sec-admin-dashboard" class="instructor-section hidden space-y-6">
+        <!-- 4 KPI Cards Admin TU -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Total Siswa Aktif</span>
+              <div class="text-2xl font-black text-slate-900 mt-1">864</div>
+              <span class="text-[11px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                Terdata di Dapodik
+              </span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Guru & Staf TU</span>
+              <div class="text-2xl font-black text-slate-900 mt-1">48</div>
+              <span class="text-[11px] font-bold text-blue-600">36 Guru • 12 Staf</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="user-check" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Rombel / Kelas</span>
+              <div class="text-2xl font-black text-slate-900 mt-1">24</div>
+              <span class="text-[11px] font-bold text-purple-600">4 Jurusan SMK</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <i data-lucide="school" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Status Server Dapodik</span>
+              <div class="text-2xl font-black text-emerald-600 mt-1">Sinkron</div>
+              <span class="text-[11px] font-mono font-bold text-slate-400">Pukul 23:00 WIB</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="cloud-check" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Grid Box: Data Jurusan & Agenda TU -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <h3 class="font-bold text-slate-900 text-sm">Distribusi Siswa per Program Keahlian</h3>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Akuntansi Keuangan Lembaga (AKL)</span>
+                  <span class="font-bold text-blue-700">252 Siswa (7 Kelas)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-blue-600 rounded-full" style="width: 29%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Manajemen Perkantoran & Layanan Bisnis (MPLB)</span>
+                  <span class="font-bold text-emerald-700">216 Siswa (6 Kelas)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-600 rounded-full" style="width: 25%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Usaha Layanan Pariwisata (ULP)</span>
+                  <span class="font-bold text-purple-700">180 Siswa (5 Kelas)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-purple-600 rounded-full" style="width: 21%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Kuliner (KL)</span>
+                  <span class="font-bold text-amber-700">216 Siswa (6 Kelas)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-500 rounded-full" style="width: 25%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
+            <h3 class="font-bold text-slate-900 text-sm">Layanan Cepat Tata Usaha</h3>
+            <div class="space-y-2">
+              <button onclick="openAddStudentModal()" class="w-full p-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-bold transition flex items-center justify-between">
+                <span class="flex items-center gap-2"><i data-lucide="user-plus" class="w-4 h-4 text-blue-600"></i> Pendaftaran Siswa Baru</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <button onclick="switchInstructorView('admin-accounts')" class="w-full p-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition flex items-center justify-between">
+                <span class="flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i> Layanan Lupa Kata Sandi</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <button onclick="switchInstructorView('admin-reports')" class="w-full p-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition flex items-center justify-between">
+                <span class="flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-emerald-600"></i> Cetak Surat Keterangan Siswa</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: DATA MASTER KESISWAAN (ADMIN TU)                   -->
+      <!-- ======================================================== -->
+      <div id="sec-admin-students" class="instructor-section hidden space-y-4">
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200/90 shadow-2xs space-y-3.5">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button onclick="openAddStudentModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                <span>Tambah Siswa</span>
+              </button>
+              <button onclick="exportAttendanceExcel()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+                <span>Ekspor Excel</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="font-medium text-slate-500">Cari:</span>
+              <input type="text" placeholder="NISN atau nama siswa..." class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none">
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-xs custom-table">
+              <thead>
+                <tr class="bg-blue-50/70 border-b border-blue-100 text-blue-900">
+                  <th class="py-3 px-3.5 font-bold">NISN</th>
+                  <th class="py-3 px-3.5 font-bold">Nama Lengkap</th>
+                  <th class="py-3 px-3.5 font-bold">Kelas</th>
+                  <th class="py-3 px-3.5 font-bold">Jurusan</th>
+                  <th class="py-3 px-3.5 font-bold">Status</th>
+                  <th class="py-3 px-3.5 font-bold text-center">Aksi TU</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50">
+                  <td class="py-2.5 px-3.5 font-mono font-bold text-blue-700">0058291042</td>
+                  <td class="py-2.5 px-3.5 font-bold text-slate-800">Bagus Permadi</td>
+                  <td class="py-2.5 px-3.5 font-semibold text-slate-700">XII AKL 1</td>
+                  <td class="py-2.5 px-3.5 text-slate-600">Akuntansi Keuangan Lembaga</td>
+                  <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Aktif</span></td>
+                  <td class="py-2.5 px-3.5 text-center">
+                    <button onclick="resetUserPasswordDirect('bagus')" class="text-xs text-amber-600 hover:text-amber-800 font-semibold underline">Atur Ulang Sandi</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-2.5 px-3.5 font-mono font-bold text-blue-700">0058291043</td>
+                  <td class="py-2.5 px-3.5 font-bold text-slate-800">Ahmad Dahlan</td>
+                  <td class="py-2.5 px-3.5 font-semibold text-slate-700">XII AKL 1</td>
+                  <td class="py-2.5 px-3.5 text-slate-600">Akuntansi Keuangan Lembaga</td>
+                  <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Aktif</span></td>
+                  <td class="py-2.5 px-3.5 text-center">
+                    <button onclick="resetUserPasswordDirect('ahmad')" class="text-xs text-amber-600 hover:text-amber-800 font-semibold underline">Atur Ulang Sandi</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: DATA PENDIDIK & STAF (ADMIN TU)                    -->
+      <!-- ======================================================== -->
+      <div id="sec-admin-teachers" class="instructor-section hidden space-y-4">
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200/90 shadow-2xs space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-900 text-sm">Daftar Guru Pengampu & Wali Kelas</h3>
+            <span class="text-xs font-mono text-slate-500">Total: 48 Pendidik</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-xs custom-table">
+              <thead>
+                <tr class="bg-blue-50/70 border-b border-blue-100 text-blue-900">
+                  <th class="py-2.5 px-3 font-bold">NIP</th>
+                  <th class="py-2.5 px-3 font-bold">Nama Guru</th>
+                  <th class="py-2.5 px-3 font-bold">Mata Pelajaran</th>
+                  <th class="py-2.5 px-3 font-bold">Tugas Tambahan</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Beban Jam</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2 px-3 font-mono text-slate-700">198402122008011004</td>
+                  <td class="py-2 px-3 font-bold text-slate-800">Bpk. Hendro, S.E., Ak.</td>
+                  <td class="py-2 px-3 text-slate-700">Praktikum Akuntansi Perusahaan & Perpajakan</td>
+                  <td class="py-2 px-3 font-bold text-blue-700">Wali Kelas XII AKL 1</td>
+                  <td class="py-2 px-3 text-center font-mono">24 Jam</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-mono text-slate-700">198804152011011003</td>
+                  <td class="py-2 px-3 font-bold text-slate-800">Bpk. Rian Hidayat, S.E.</td>
+                  <td class="py-2 px-3 text-slate-700">Komputer Akuntansi (MYOB) & Lembaga</td>
+                  <td class="py-2 px-3 text-slate-500">Guru Mapel Produktif</td>
+                  <td class="py-2 px-3 text-center font-mono">26 Jam</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: LAYANAN AKUN & RESET SANDI (ADMIN TU)              -->
+      <!-- ======================================================== -->
+      <div id="sec-admin-accounts" class="instructor-section hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+            <h3 class="font-bold text-slate-900 text-sm">Atur Ulang Kata Sandi Akun</h3>
+            <form onsubmit="event.preventDefault(); resetUserPasswordDirect('siswa_terpilih');" class="space-y-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Cari Akun Pengguna</label>
+                <input type="text" placeholder="Masukkan NISN atau NIP..." class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Kata Sandi Default Baru</label>
+                <input type="text" readonly value="siswa123" class="w-full px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl font-mono text-blue-700 font-bold">
+              </div>
+              <button type="submit" class="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition">
+                Atur Ulang Kata Sandi Akun Sekarang
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+            <h3 class="font-bold text-slate-900 text-sm">Riwayat Permohonan Lupa Sandi Hari Ini</h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs custom-table">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <th class="py-2 px-3">Nama Pengguna</th>
+                    <th class="py-2 px-3">Role</th>
+                    <th class="py-2 px-3">Waktu</th>
+                    <th class="py-2 px-3 text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-2 px-3 font-bold text-slate-800">Bagus Permadi (0058291042)</td>
+                    <td class="py-2 px-3 text-slate-600">Siswa</td>
+                    <td class="py-2 px-3 font-mono text-slate-500">10:15 WIB</td>
+                    <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Selesai</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: LAPORAN & REKAPITULASI (ADMIN TU)                  -->
+      <!-- ======================================================== -->
+      <div id="sec-admin-reports" class="instructor-section hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+                <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-xs">Berkas Master Dapodik</h4>
+              <p class="text-[11px] text-slate-500 mt-1">Data 864 siswa aktif format sinkronisasi kementerian.</p>
+            </div>
+            <button onclick="exportAttendanceExcel()" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+              Unduh Excel (.xlsx)
+            </button>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-2">
+                <i data-lucide="book" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-xs">Buku Induk Siswa</h4>
+              <p class="text-[11px] text-slate-500 mt-1">Rekapitulasi nomor induk dan data orang tua lengkap.</p>
+            </div>
+            <button onclick="downloadLaporanMutu()" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition">
+              Unduh PDF (.pdf)
+            </button>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-2">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-xs">Jadwal Mengajar Sekolah</h4>
+              <p class="text-[11px] text-slate-500 mt-1">Matriks jadwal 24 kelas dan pemakaian lab komputer.</p>
+            </div>
+            <button onclick="downloadLaporanMutu()" class="w-full py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs transition">
+              Cetak Dokumen
+            </button>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-xs">Surat Keterangan Aktif</h4>
+              <p class="text-[11px] text-slate-500 mt-1">Template otomatis permohonan beasiswa & PIP.</p>
+            </div>
+            <button onclick="downloadLaporanMutu()" class="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">
+              Terbitkan Surat
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: DASHBOARD EKSEKUTIF (KEPALA SEKOLAH)               -->
+      <!-- ======================================================== -->
+      <div id="sec-kepsek-dashboard" class="instructor-section hidden space-y-4">
+        <!-- 4 KPI Kepsek -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+          <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Tingkat Presensi Hari Ini</span>
+              <div class="text-xl font-black text-emerald-600 mt-1">97.4%</div>
+              <span class="text-[11px] font-bold text-slate-500">842 Hadir dari 864 Siswa</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Rata-rata Mutu Nilai</span>
+              <div class="text-xl font-black text-blue-700 mt-1">86.8</div>
+              <span class="text-[11px] font-bold text-emerald-600">Melampaui KKTP 75.0</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Keterlambatan GPS</span>
+              <div class="text-xl font-black text-slate-900 mt-1">1.8%</div>
+              <span class="text-[11px] font-bold text-emerald-600">Disiplin Tinggi</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Integritas CBT Online</span>
+              <div class="text-xl font-black text-emerald-600 mt-1">100%</div>
+              <span class="text-[11px] font-bold text-slate-400">Safe Exam Terlindungi</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grafik Monitoring Kepsek -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+            <h3 class="font-bold text-slate-900 text-sm">Evaluasi Capaian Rata-rata Nilai per Jurusan</h3>
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between font-bold mb-1"><span>Akuntansi Keuangan Lembaga (AKL)</span><span class="text-blue-700">89.4 (Predikat A)</span></div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-blue-600" style="width: 89.4%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold mb-1"><span>Manajemen Perkantoran & Layanan Bisnis (MPLB)</span><span class="text-emerald-700">86.2 (Predikat A)</span></div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-600" style="width: 86.2%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold mb-1"><span>Usaha Layanan Pariwisata (ULP)</span><span class="text-purple-700">87.5 (Predikat A)</span></div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-purple-600" style="width: 87.5%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold mb-1"><span>Kuliner (KL)</span><span class="text-amber-700">84.1 (Predikat B+)</span></div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500" style="width: 84.1%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+            <h3 class="font-bold text-slate-900 text-sm">Aksi Kebijakan Kepala Sekolah</h3>
+            <div class="space-y-2 text-xs">
+              <button onclick="downloadLaporanMutu()" class="w-full p-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition flex items-center justify-between">
+                <span>Unduh Laporan Mutu PDF</span>
+                <i data-lucide="download" class="w-4 h-4"></i>
+              </button>
+              <button onclick="switchInstructorView('attendance')" class="w-full p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition flex items-center justify-between">
+                <span>Pantau Presensi Seluruh Rombel</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: MONITORING HASIL BELAJAR & CBT (KEPALA SEKOLAH)    -->
+      <!-- ======================================================== -->
+      <div id="sec-kepsek-evaluation" class="instructor-section hidden space-y-4">
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+          <h3 class="font-bold text-slate-900 text-sm">Distribusi Ketuntasan Hasil Belajar (Standar KKTP: 75.0)</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-xs custom-table">
+              <thead>
+                <tr class="bg-blue-50/70 border-b border-blue-100 text-blue-900">
+                  <th class="py-2.5 px-3 font-bold">Tingkat Kelas</th>
+                  <th class="py-2.5 px-3 font-bold">Total Siswa</th>
+                  <th class="py-2.5 px-3 font-bold">Tuntas KKTP</th>
+                  <th class="py-2.5 px-3 font-bold">Perlu Remedial</th>
+                  <th class="py-2.5 px-3 font-bold">Persentase Kelulusan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-800">Kelas XII (Semua Jurusan)</td>
+                  <td class="py-2 px-3 font-mono">288 Siswa</td>
+                  <td class="py-2 px-3 font-bold text-emerald-600">284 Siswa</td>
+                  <td class="py-2 px-3 font-bold text-amber-600">4 Siswa</td>
+                  <td class="py-2 px-3 font-bold text-blue-700">98.6%</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-800">Kelas XI (Semua Jurusan)</td>
+                  <td class="py-2 px-3 font-mono">288 Siswa</td>
+                  <td class="py-2 px-3 font-bold text-emerald-600">281 Siswa</td>
+                  <td class="py-2 px-3 font-bold text-amber-600">7 Siswa</td>
+                  <td class="py-2 px-3 font-bold text-blue-700">97.5%</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-800">Kelas X (Semua Jurusan)</td>
+                  <td class="py-2 px-3 font-mono">288 Siswa</td>
+                  <td class="py-2 px-3 font-bold text-emerald-600">279 Siswa</td>
+                  <td class="py-2 px-3 font-bold text-amber-600">9 Siswa</td>
+                  <td class="py-2 px-3 font-bold text-blue-700">96.8%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: LAPORAN MUTU PENDIDIKAN (KEPALA SEKOLAH)           -->
+      <!-- ======================================================== -->
+      <div id="sec-kepsek-reports" class="instructor-section hidden space-y-4">
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm">Laporan Evaluasi Pembelajaran Semester Ganjil 2026/2027</h3>
+              <p class="text-xs text-slate-500">Disusun resmi untuk pelaporan ke Cabang Dinas Pendidikan Wilayah Jember</p>
+            </div>
+            <button onclick="downloadLaporanMutu()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5 shrink-0">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Unduh Dokumen PDF Resmi</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <span class="text-slate-400">Status Akreditasi</span>
+              <div class="font-bold text-slate-800 text-sm">Terakreditasi A (Unggul)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <span class="text-slate-400">Rata-rata Kehadiran</span>
+              <div class="font-bold text-emerald-600 text-sm">97.4% (Sangat Baik)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <span class="text-slate-400">Ketuntasan KKTP</span>
+              <div class="font-bold text-blue-700 text-sm">97.6% Siswa Tuntas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: DASHBOARD TEKNIS SISTEM (SUPER ADMIN)              -->
+      <!-- ======================================================== -->
+      <div id="sec-super-dashboard" class="instructor-section hidden space-y-4">
+        <!-- 4 KPI Super Admin -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+          <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">CPU Load Server</span>
+              <div class="text-xl font-black text-slate-900 mt-1">18%</div>
+              <span class="text-[11px] font-bold text-emerald-600">Stabil (4 Core vCPU)</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Penggunaan RAM</span>
+              <div class="text-xl font-black text-blue-700 mt-1">3.4 GB</div>
+              <span class="text-[11px] font-mono text-slate-400">dari 16.0 GB Alokasi</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i data-lucide="server" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">Penyimpanan Database</span>
+              <div class="text-xl font-black text-purple-700 mt-1">42.8 MB</div>
+              <span class="text-[11px] font-bold text-emerald-600">Sehat & Ter-indeks</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <i data-lucide="database" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">User Online Aktif</span>
+              <div class="text-xl font-black text-emerald-600 mt-1">142</div>
+              <span class="text-[11px] font-bold text-emerald-600">Sesi Real-Time</span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="activity" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Daemon Servis -->
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Status Layanan & Sub-Sistem Sinarsip</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <span>GPS Geofence Engine</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">RUNNING</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <span>CBT Autosave Daemon</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">RUNNING</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <span>Safe Exam Guard</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">ACTIVE</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <span>Database Replication</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">SYNCED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: MANAJEMEN AKUN & HAK AKSES (SUPER ADMIN)           -->
+      <!-- ======================================================== -->
+      <div id="sec-super-users" class="instructor-section hidden space-y-4">
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-900 text-sm">Daftar Akun Utama Sistem Sinarsip</h3>
+            <span class="text-xs font-mono text-slate-500">RBAC Active</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-xs custom-table">
+              <thead>
+                <tr class="bg-blue-50/70 border-b border-blue-100 text-blue-900">
+                  <th class="py-3 px-3.5 font-bold">Role Akses</th>
+                  <th class="py-3 px-3.5 font-bold">Nama Akun</th>
+                  <th class="py-3 px-3.5 font-bold">Username / ID</th>
+                  <th class="py-3 px-3.5 font-bold">Tingkat Hak Akses</th>
+                  <th class="py-3 px-3.5 font-bold text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2.5 px-3.5 font-bold text-purple-700">Super Admin</td>
+                  <td class="py-2.5 px-3.5 font-bold text-slate-800">Tim IT Administrator</td>
+                  <td class="py-2.5 px-3.5 font-mono text-slate-600">superadmin</td>
+                  <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800">Root & Full System</span></td>
+                  <td class="py-2.5 px-3.5 text-center"><span class="text-emerald-600 font-bold">Aktif</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-bold text-blue-700">Admin TU</td>
+                  <td class="py-2.5 px-3.5 font-bold text-slate-800">Ibu Siti Rahayu, S.Pd.</td>
+                  <td class="py-2.5 px-3.5 font-mono text-slate-600">admin / admintu</td>
+                  <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">Master Data & Dapodik</span></td>
+                  <td class="py-2.5 px-3.5 text-center"><span class="text-emerald-600 font-bold">Aktif</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-bold text-amber-700">Kepala Sekolah</td>
+                  <td class="py-2.5 px-3.5 font-bold text-slate-800">Drs. H. Bambang Sutrisno</td>
+                  <td class="py-2.5 px-3.5 font-mono text-slate-600">kepsek</td>
+                  <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Eksekutif Monitoring</span></td>
+                  <td class="py-2.5 px-3.5 text-center"><span class="text-emerald-600 font-bold">Aktif</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-bold text-indigo-700">Wali Kelas</td>
+                  <td class="py-2.5 px-3.5 font-bold text-slate-800">Bpk. Hendro, S.Kom.</td>
+                  <td class="py-2.5 px-3.5 font-mono text-slate-600">wali</td>
+                  <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800">Rombel & Raport</span></td>
+                  <td class="py-2.5 px-3.5 text-center"><span class="text-emerald-600 font-bold">Aktif</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-bold text-emerald-700">Guru Mapel</td>
+                  <td class="py-2.5 px-3.5 font-bold text-slate-800">Bpk. Rian Hidayat, S.T.</td>
+                  <td class="py-2.5 px-3.5 font-mono text-slate-600">guru</td>
+                  <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Nilai & Ujian CBT</span></td>
+                  <td class="py-2.5 px-3.5 text-center"><span class="text-emerald-600 font-bold">Aktif</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-bold text-slate-700">Siswa</td>
+                  <td class="py-2.5 px-3.5 font-bold text-slate-800">Bagus Permadi (XII AKL 1)</td>
+                  <td class="py-2.5 px-3.5 font-mono text-slate-600">bagus / 0058291042</td>
+                  <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-800">Absen GPS & CBT Siswa</span></td>
+                  <td class="py-2.5 px-3.5 text-center"><span class="text-emerald-600 font-bold">Aktif</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: PENGATURAN GPS & GEOFENCE (SUPER ADMIN)            -->
+      <!-- ======================================================== -->
+      <div id="sec-super-gps" class="instructor-section hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+            <h3 class="font-bold text-slate-900 text-sm">Parameter Gerbang Kampus Sekolah</h3>
+            <form onsubmit="saveGpsGeofenceSettings(event)" class="space-y-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Titik Lintang (Latitude)</label>
+                <input type="text" id="setting-geofence-lat" value="-8.36515" required class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-800 focus:outline-none">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Titik Bujur (Longitude)</label>
+                <input type="text" id="setting-geofence-lng" value="113.47518" required class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-800 focus:outline-none">
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label class="font-bold text-slate-700">Toleransi Batas Radius Absensi</label>
+                  <span id="radius-indicator-val" class="font-mono font-bold text-blue-700">80 Meter</span>
+                </div>
+                <input type="range" id="setting-geofence-radius" min="30" max="200" value="80" oninput="document.getElementById('radius-indicator-val').innerText = this.value + ' Meter'" class="w-full cursor-pointer accent-blue-600">
+                <span class="text-[10px] text-slate-400">Rekomendasi radius gerbang kampus sekolah: 50 – 100 meter.</span>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Metode Geodesic</label>
+                <input type="text" readonly value="Haversine Formula (Earth Radius = 6,371,000 m)" class="w-full px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 font-mono">
+              </div>
+              <button type="submit" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition">
+                Simpan & Sinkronkan Parameter Geofence
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-6 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3">
+            <h3 class="font-bold text-slate-900 text-sm">Informasi Radius Validasi Kehadiran Siswa</h3>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2 text-xs">
+              <div class="font-bold flex items-center gap-1.5 text-emerald-800">
+                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+                <span>Status Geofence Aktif</span>
+              </div>
+              <p class="leading-relaxed text-emerald-700 text-[11px]">
+                Siswa yang berada pada jarak ≤ 80 meter dari koordinat gerbang kampus sekolah akan otomatis tervalidasi dapat melakukan presensi masuk dan pulang.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: KONFIGURASI SISTEM & CBT (SUPER ADMIN)             -->
+      <!-- ======================================================== -->
+      <div id="sec-super-cbt" class="instructor-section hidden space-y-4">
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+          <form onsubmit="saveCbtSecuritySettings(event)" class="space-y-3 text-xs max-w-xl">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <span class="font-bold text-slate-800">Safe Exam Browser Lock</span>
+                <p class="text-[11px] text-slate-500">Kunci layar ujian dan cegah pembukaan tab lain di browser siswa.</p>
+              </div>
+              <input type="checkbox" checked class="w-4 h-4 text-blue-600 accent-blue-600 cursor-pointer">
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Maksimal Toleransi Keluar Layar Ujian</label>
+              <select class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+                <option>3 Kali (Kirim Otomatis setelah peringatan ke-3)</option>
+                <option>2 Kali</option>
+                <option>1 Kali (Toleransi ketat)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Interval Penyimpanan Otomatis (Autosave)</label>
+              <select class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+                <option>Setiap 10 Detik (Direkomendasikan)</option>
+                <option>Setiap 5 Detik</option>
+                <option>Setiap 15 Detik</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Sinkronisasi Zona Waktu Resmi</label>
+              <input type="text" readonly value="Asia/Jakarta (WIB) • NTP Server Indonesia" class="w-full px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl font-mono text-slate-600">
+            </div>
+
+            <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition">
+              Simpan Konfigurasi CBT
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW: CADANGAN BASIS DATA & AUDIT (SUPER ADMIN)          -->
+      <!-- ======================================================== -->
+      <div id="sec-super-backup" class="instructor-section hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+            <h3 class="font-bold text-slate-900 text-sm">Pembuatan Cadangan Database</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Membuat snapshot seluruh database kesiswaan, jadwal, presensi, bank soal, dan nilai raport ke format SQL terenkripsi.
+            </p>
+            <button onclick="backupSystemDatabase()" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="database" class="w-4 h-4"></i>
+              <span>Buat & Unduh Cadangan Database (.sql)</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+            <h3 class="font-bold text-slate-900 text-sm">Riwayat Cadangan Basis Data</h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs custom-table">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <th class="py-2 px-3">Nama Berkas</th>
+                    <th class="py-2 px-3">Ukuran</th>
+                    <th class="py-2 px-3">Waktu Backup</th>
+                    <th class="py-2 px-3 text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-bold text-slate-800">sinarsip_db_20261105.sql</td>
+                    <td class="py-2.5 px-3 font-mono text-slate-600">42.8 MB</td>
+                    <td class="py-2.5 px-3 text-slate-500">Hari ini, 04:00 WIB</td>
+                    <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Sukses</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: BUAT SOAL UJIAN / MODUL BARU -->
+  <!-- ============================================================== -->
+  <div id="modal-create-exam" class="fixed inset-0 z-[1100] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 sm:p-7 shadow-2xl border border-slate-100 space-y-4 animate-fade-in max-h-[90vh] overflow-y-auto">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-lms-secondary">Terbitkan Paket Ujian CBT / Modul</h3>
+          <p class="text-[11px] text-slate-400">Atur silabus mata pelajaran, kelas, durasi, dan token</p>
+        </div>
+        <button onclick="closeCreateExamModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitNewExam(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Judul Ujian / Materi</label>
+          <input type="text" required placeholder="Contoh: Penilaian Harian Laravel 11 MVC" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-lms-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Kelas Sasaran</label>
+            <select class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+              <option>XII AKL 1</option>
+              <option>XII AKL 2</option>
+              <option>XI AKL 1</option>
+              <option>XII MPLB 1</option>
+              <option>XII ULP 1</option>
+              <option>XII KL 1</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Durasi Pengerjaan</label>
+            <input type="number" value="90" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Token Akses Ujian</label>
+            <input type="text" value="AKL-2026" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono uppercase focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Jumlah Soal</label>
+            <input type="number" value="20" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono focus:outline-none">
+          </div>
+        </div>
+
+        <div class="p-3 bg-orange-50 border border-orange-200 rounded-xl text-[11px] text-orange-900 leading-relaxed">
+          <i class="fa-solid fa-circle-check text-orange-600 mr-1"></i>
+          Autosave cloud & sensor anti-curang otomatis diaktifkan untuk paket soal ini.
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeCreateExamModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition">
+            Batal
+          </button>
+          <button type="submit" class="btn-lms-primary">
+            Terbitkan Soal ke Siswa
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: BUAT PENGUMUMAN KELAS BARU -->
+  <!-- ============================================================== -->
+  <div id="modal-create-announcement" class="fixed inset-0 z-[1100] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 sm:p-7 shadow-2xl border border-slate-100 space-y-4 animate-fade-in max-h-[90vh] overflow-y-auto">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-lms-secondary">Kirim Siaran Pengumuman Baru</h3>
+          <p class="text-[11px] text-slate-400">Siarkan materi, pengingat tugas, atau agenda sekolah ke siswa</p>
+        </div>
+        <button onclick="closeCreateAnnouncementModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitNewAnnouncement(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Judul Pengumuman</label>
+          <input type="text" id="ann-title" required placeholder="Contoh: Jadwal Praktik Tambahan Lab Akuntansi" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-lms-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Kategori</label>
+            <select id="ann-category" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+              <option>Ujian & Penilaian</option>
+              <option>Tugas Praktik</option>
+              <option>Kunjungan Industri</option>
+              <option>Informasi Umum</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Sasaran Siswa</label>
+            <select id="ann-target" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+              <option>Semua Siswa Jurusan AKL (252 Siswa)</option>
+              <option>XII AKL 1 (36 Siswa)</option>
+              <option>XII AKL 2 (36 Siswa)</option>
+              <option>XI AKL 1 (36 Siswa)</option>
+              <option>XII MPLB 1 (36 Siswa)</option>
+              <option>XII ULP 1 (36 Siswa)</option>
+              <option>XII KL 1 (36 Siswa)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Isi Pengumuman Lengkap</label>
+          <textarea id="ann-content" rows="4" required placeholder="Tuliskan detail instruksi atau pengumuman untuk siswa..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-lms-primary"></textarea>
+        </div>
+
+        <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-[11px] text-emerald-900 leading-relaxed">
+          <i class="fa-solid fa-bell text-emerald-600 mr-1"></i>
+          Notifikasi instan akan dikirimkan langsung ke HP siswa yang menggunakan aplikasi Sinarsip Mobile.
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeCreateAnnouncementModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition">
+            Batal
+          </button>
+          <button type="submit" class="btn-lms-primary">
+            Siarkan Pengumuman Sekarang
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: TAMBAH DATA SISWA (ADMIN TU) -->
+  <!-- ============================================================== -->
+  <div id="add-student-modal" class="fixed inset-0 z-[1100] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 sm:p-7 shadow-2xl border border-slate-100 space-y-4 animate-fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Tambah Data Siswa Baru</h3>
+          <p class="text-[11px] text-slate-500">Registrasi peserta didik ke database sekolah & Dapodik</p>
+        </div>
+        <button onclick="closeAddStudentModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveNewStudent(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Nomor Induk Siswa Nasional (NISN)</label>
+          <input type="text" required placeholder="Contoh: 0058291048" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600 font-mono">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Nama Lengkap Siswa</label>
+          <input type="text" required placeholder="Nama lengkap sesuai akta / ijazah" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Program Keahlian</label>
+            <select class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+              <option value="AKL">Akuntansi Keuangan Lembaga (AKL)</option>
+              <option value="MPLB">Manajemen Perkantoran & Layanan Bisnis (MPLB)</option>
+              <option value="ULP">Usaha Layanan Pariwisata (ULP)</option>
+              <option value="KL">Kuliner (KL)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Rombel Kelas</label>
+            <select class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+              <option>XII AKL 1</option>
+              <option>XII AKL 2</option>
+              <option>XI AKL 1</option>
+              <option>X AKL 1</option>
+              <option>XII MPLB 1</option>
+              <option>XII ULP 1</option>
+              <option>XII KL 1</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">No. WhatsApp Orang Tua</label>
+          <input type="text" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none">
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeAddStudentModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition">
+            Simpan & Daftarkan Siswa
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script is:inline src="/js/main.js"></script>
+  <script is:inline src="/js/auth.js"></script>
+  <script is:inline src="/js/instructor.js"></script>
+</BaseLayout>
