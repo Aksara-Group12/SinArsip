@@ -1,5 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BlurText from '../components/reactbits/BlurText';
+import AnimatedContent from '../components/reactbits/AnimatedContent';
+import CountUp from '../components/reactbits/CountUp';
+import SpotlightCard from '../components/reactbits/SpotlightCard';
 ---
 <BaseLayout title="Sinarsip • Platform Pembelajaran & Presensi Digital Terpadu" bodyClass="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
   <Fragment slot="head">
@@ -12,9 +16,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Modular CSS Files -->
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/landing.css">
-  
-  <!-- AOS (Animate On Scroll) CSS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   </Fragment>
 
   <!-- Scroll Progress Indicator Bar -->
@@ -77,31 +78,35 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       
       <div class="text-center max-w-3xl mx-auto space-y-6">
         
-        <!-- Main Headline: Hitam Stroke Putih Seragam & Efek Bersinar -->
-        <h1 data-aos="fade-up" data-aos-delay="100" data-aos-duration="800" class="hero-title-style text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.14]">
-          Transformasi Digital Pembelajaran & Presensi Sekolah Modern
+        <!-- Main Headline: ReactBits BlurText -->
+        <h1 class="hero-title-style text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.14]">
+          <BlurText client:load text="Transformasi Digital Pembelajaran & Presensi Sekolah Modern" delay={45} duration={0.35} />
         </h1>
 
         <!-- Subtitle dengan Stroke Halus -->
-        <p data-aos="fade-up" data-aos-delay="180" data-aos-duration="900" class="hero-sub-stroke text-base sm:text-lg font-semibold leading-relaxed max-w-2xl mx-auto">
-          Platform terpadu untuk absensi berbasis radius GPS geofence, pelaksanaan ujian daring (CBT) anti-kecurangan, dan rekapitulasi nilai akademik otomatis dalam satu ekosistem terintegrasi.
-        </p>
+        <AnimatedContent client:load distance={14} duration={0.35} delay={0.12}>
+          <p class="hero-sub-stroke text-base sm:text-lg font-semibold leading-relaxed max-w-2xl mx-auto">
+            Platform terpadu untuk absensi berbasis radius GPS geofence, pelaksanaan ujian daring (CBT) anti-kecurangan, dan rekapitulasi nilai akademik otomatis dalam satu ekosistem terintegrasi.
+          </p>
+        </AnimatedContent>
 
         <!-- Micro Features Badges Bebas Tanpa Card (Hanya Efek Bersinar Halus) -->
-        <div data-aos="fade-up" data-aos-delay="250" class="pt-3 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs font-bold">
-          <div class="flex items-center gap-2 hero-badge-glow">
-            <i class="fa-solid fa-shield-halved text-emerald-600 text-sm"></i>
-            <span>Pencegahan GPS Palsu</span>
+        <AnimatedContent client:load distance={12} duration={0.35} delay={0.18}>
+          <div class="pt-3 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs font-bold">
+            <div class="flex items-center gap-2 hero-badge-glow">
+              <i class="fa-solid fa-shield-halved text-emerald-600 text-sm"></i>
+              <span>Pencegahan GPS Palsu</span>
+            </div>
+            <div class="flex items-center gap-2 hero-badge-glow">
+              <i class="fa-solid fa-cloud-arrow-up text-blue-600 text-sm"></i>
+              <span>Simpan Otomatis Real-Time</span>
+            </div>
+            <div class="flex items-center gap-2 hero-badge-glow">
+              <i class="fa-solid fa-award text-purple-600 text-sm"></i>
+              <span>Sesuai Kurikulum Merdeka</span>
+            </div>
           </div>
-          <div class="flex items-center gap-2 hero-badge-glow">
-            <i class="fa-solid fa-cloud-arrow-up text-blue-600 text-sm"></i>
-            <span>Simpan Otomatis Real-Time</span>
-          </div>
-          <div class="flex items-center gap-2 hero-badge-glow">
-            <i class="fa-solid fa-award text-purple-600 text-sm"></i>
-            <span>Sesuai Kurikulum Merdeka</span>
-          </div>
-        </div>
+        </AnimatedContent>
 
       </div>
 
@@ -113,28 +118,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- ============================================================== -->
   <section class="py-12 bg-white border-y border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center" data-aos="fade-up" data-aos-duration="800">
-        <div>
-          <div class="text-3xl sm:text-4xl font-extrabold text-blue-600 font-mono">864+</div>
-          <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Siswa Aktif Terdaftar</div>
-          <div class="text-[11px] text-slate-400">4 Konsentrasi Keahlian SMK</div>
+      <AnimatedContent client:visible distance={16} duration={0.35}>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-blue-600 font-mono">
+              <CountUp client:visible to={864} duration={0.9} separator="" suffix="+" />
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Siswa Aktif Terdaftar</div>
+            <div class="text-[11px] text-slate-400">4 Konsentrasi Keahlian SMK</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-600 font-mono">
+              <CountUp client:visible to={99.4} decimals={1} duration={0.9} separator="" suffix="%" />
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Akurasi Validasi GPS</div>
+            <div class="text-[11px] text-slate-400">Algoritma Geodesik Haversine</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-indigo-600 font-mono">
+              <CountUp client:visible to={100} duration={0.9} separator="" suffix="%" />
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Simpan Otomatis CBT</div>
+            <div class="text-[11px] text-slate-400">Bebas Resiko Putus Jaringan</div>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-amber-500 font-mono">
+              <CountUp client:visible to={6} duration={0.7} separator="" suffix=" Peran" />
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Hak Akses Terintegrasi</div>
+            <div class="text-[11px] text-slate-400">Siswa, Guru, Wali, TU, Kepsek, Super</div>
+          </div>
         </div>
-        <div>
-          <div class="text-3xl sm:text-4xl font-extrabold text-emerald-600 font-mono">99.4%</div>
-          <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Akurasi Validasi GPS</div>
-          <div class="text-[11px] text-slate-400">Algoritma Geodesik Haversine</div>
-        </div>
-        <div>
-          <div class="text-3xl sm:text-4xl font-extrabold text-indigo-600 font-mono">100%</div>
-          <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Simpan Otomatis CBT</div>
-          <div class="text-[11px] text-slate-400">Bebas Resiko Putus Jaringan</div>
-        </div>
-        <div>
-          <div class="text-3xl sm:text-4xl font-extrabold text-amber-500 font-mono">6 Peran</div>
-          <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Hak Akses Terintegrasi</div>
-          <div class="text-[11px] text-slate-400">Siswa, Guru, Wali, TU, Kepsek, Super</div>
-        </div>
-      </div>
+      </AnimatedContent>
     </div>
   </section>
 
@@ -144,70 +159,78 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section id="fitur" class="py-20 sm:py-28 bg-slate-50 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="text-center max-w-2xl mx-auto mb-16 space-y-3" data-aos="fade-up" data-aos-duration="700">
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-100 px-3 py-1 rounded-full">Fitur Unggulan</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Solusi Digital Lengkap untuk Sekolah & Madrasah Modern</h2>
-        <p class="text-sm text-slate-600">Dirancang khusus untuk memenuhi standar operasional sekolah kejuruan modern, efisien, dan transparan.</p>
-      </div>
+      <AnimatedContent client:visible distance={18} duration={0.35}>
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-100 px-3 py-1 rounded-full">Fitur Unggulan</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Solusi Digital Lengkap untuk Sekolah & Madrasah Modern</h2>
+          <p class="text-sm text-slate-600">Dirancang khusus untuk memenuhi standar operasional sekolah kejuruan modern, efisien, dan transparan.</p>
+        </div>
+      </AnimatedContent>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         
         <!-- Feature 1 -->
-        <div class="feature-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
-          <div class="text-3xl text-blue-600 mb-5">
-            <i class="fa-solid fa-location-crosshairs"></i>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Presensi GPS Geofencing</h3>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">
-            Absensi mandiri siswa melalui smartphone dengan verifikasi batas radius koordinat sekolah (80 meter). Dilengkapi checkpoint anti-fake GPS dan deteksi akurasi satelit.
-          </p>
-          <ul class="text-xs text-slate-500 space-y-2 mb-6">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Radius toleransi kustom gerbang sekolah</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Rekapitulasi real-time (WIB)</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Efisiensi tanpa antre mesin sidik jari</li>
-          </ul>
-          <a href="#geofence" class="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1.5">
-            Pelajari Geofence <i class="fa-solid fa-arrow-right text-[10px]"></i>
-          </a>
-        </div>
+        <AnimatedContent client:visible distance={20} duration={0.35} delay={0.04}>
+          <SpotlightCard client:visible className="feature-card p-8 rounded-3xl h-full" spotlightColor="rgba(37, 99, 235, 0.14)">
+            <div class="text-3xl text-blue-600 mb-5">
+              <i class="fa-solid fa-location-crosshairs"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Presensi GPS Geofencing</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Absensi mandiri siswa melalui smartphone dengan verifikasi batas radius koordinat sekolah (80 meter). Dilengkapi checkpoint anti-fake GPS dan deteksi akurasi satelit.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Radius toleransi kustom gerbang sekolah</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Rekapitulasi real-time (WIB)</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Efisiensi tanpa antre mesin sidik jari</li>
+            </ul>
+            <a href="#geofence" class="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1.5">
+              Pelajari Geofence <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </SpotlightCard>
+        </AnimatedContent>
 
         <!-- Feature 2 -->
-        <div class="feature-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
-          <div class="text-3xl text-indigo-600 mb-5">
-            <i class="fa-solid fa-laptop-code"></i>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Ujian Digital CBT Anti-Curang</h3>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">
-            Pelaksanaan ujian harian, PTS, dan PAS secara daring. Mendukung penyimpanan jawaban otomatis (autosave) berkala dan pendeteksi perpindahan tab aplikasi browser.
-          </p>
-          <ul class="text-xs text-slate-500 space-y-2 mb-6">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-500 text-[10px]"></i> Timer countdown otomatis terkunci</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-500 text-[10px]"></i> Skoring instan pilihan ganda & esai</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-500 text-[10px]"></i> Palet status nomor soal & ragu-ragu</li>
-          </ul>
-          <a href="/login" class="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1.5">
-            Akses Modul CBT <i class="fa-solid fa-arrow-right text-[10px]"></i>
-          </a>
-        </div>
+        <AnimatedContent client:visible distance={20} duration={0.35} delay={0.09}>
+          <SpotlightCard client:visible className="feature-card p-8 rounded-3xl h-full" spotlightColor="rgba(79, 70, 229, 0.14)">
+            <div class="text-3xl text-indigo-600 mb-5">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Ujian Digital CBT Anti-Curang</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Pelaksanaan ujian harian, PTS, dan PAS secara daring. Mendukung penyimpanan jawaban otomatis (autosave) berkala dan pendeteksi perpindahan tab aplikasi browser.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-500 text-[10px]"></i> Timer countdown otomatis terkunci</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-500 text-[10px]"></i> Skoring instan pilihan ganda & esai</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-indigo-500 text-[10px]"></i> Palet status nomor soal & ragu-ragu</li>
+            </ul>
+            <a href="/login" class="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1.5">
+              Akses Modul CBT <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </SpotlightCard>
+        </AnimatedContent>
 
         <!-- Feature 3 -->
-        <div class="feature-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="300" data-aos-duration="800">
-          <div class="text-3xl text-emerald-600 mb-5">
-            <i class="fa-solid fa-chart-pie"></i>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Rekap Nilai & Rapor Otomatis</h3>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">
-            Perhitungan nilai tugas, ujian, hingga nilai akhir rapor diproses otomatis oleh sistem. Guru tidak perlu lagi menghitung rumus secara manual, data nilai satu kelas langsung tersusun rapi dan siap dicetak atau diunduh ke Excel & PDF.
-          </p>
-          <ul class="text-xs text-slate-500 space-y-2 mb-6">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Hitung otomatis nilai akhir & predikat (A, B, C)</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Pengelompokan rapi per kelas & mata pelajaran</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Siap langsung diunduh ke Excel atau dicetak ke PDF</li>
-          </ul>
-          <a href="/login" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1.5">
-            <span>Lihat Rekap Nilai</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
-          </a>
-        </div>
+        <AnimatedContent client:visible distance={20} duration={0.35} delay={0.14}>
+          <SpotlightCard client:visible className="feature-card p-8 rounded-3xl h-full" spotlightColor="rgba(5, 150, 105, 0.14)">
+            <div class="text-3xl text-emerald-600 mb-5">
+              <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Rekap Nilai & Rapor Otomatis</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Perhitungan nilai tugas, ujian, hingga nilai akhir rapor diproses otomatis oleh sistem. Guru tidak perlu lagi menghitung rumus secara manual, data nilai satu kelas langsung tersusun rapi dan siap dicetak atau diunduh ke Excel & PDF.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Hitung otomatis nilai akhir & predikat (A, B, C)</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Pengelompokan rapi per kelas & mata pelajaran</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Siap langsung diunduh ke Excel atau dicetak ke PDF</li>
+            </ul>
+            <a href="/login" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1.5">
+              <span>Lihat Rekap Nilai</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </SpotlightCard>
+        </AnimatedContent>
 
       </div>
 
@@ -222,47 +245,59 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <!-- Text Explanation -->
-        <div class="lg:col-span-6 space-y-6" data-aos="fade-up" data-aos-duration="800">
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">Presensi Berbasis Lokasi</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
-            Absensi Akurat & Bebas Titip Absen
-          </h2>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Tidak ada lagi siswa yang bisa titip absen atau absen dari rumah. Sistem Sinarsip secara otomatis mendeteksi lokasi HP siswa. Tombol hadir hanya dapat ditekan jika siswa sudah benar-benar tiba di lingkungan sekolah (dalam jarak maksimal 80 meter dari gerbang).
-          </p>
+        <div class="lg:col-span-6 space-y-6">
+          <AnimatedContent client:visible distance={18} duration={0.35}>
+            <div class="space-y-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">Presensi Berbasis Lokasi</span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                Absensi Akurat & Bebas Titip Absen
+              </h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tidak ada lagi siswa yang bisa titip absen atau absen dari rumah. Sistem Sinarsip secara otomatis mendeteksi lokasi HP siswa. Tombol hadir hanya dapat ditekan jika siswa sudah benar-benar tiba di lingkungan sekolah (dalam jarak maksimal 80 meter dari gerbang).
+              </p>
+            </div>
+          </AnimatedContent>
 
           <div class="space-y-4 pt-2">
-            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-blue-300 transition" data-aos="fade-up" data-aos-delay="100">
-              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 font-bold shadow-md shadow-blue-500/20">1</div>
-              <div>
-                <h4 class="text-sm font-bold text-slate-800">Deteksi Otomatis Lokasi HP</h4>
-                <p class="text-xs text-slate-500">Saat membuka web di HP masing-masing, sistem langsung mendeteksi posisi siswa secara cepat dan otomatis.</p>
+            <AnimatedContent client:visible distance={16} duration={0.35} delay={0.04}>
+              <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-blue-300 transition">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 font-bold shadow-md shadow-blue-500/20">1</div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-800">Deteksi Otomatis Lokasi HP</h4>
+                  <p class="text-xs text-slate-500">Saat membuka web di HP masing-masing, sistem langsung mendeteksi posisi siswa secara cepat dan otomatis.</p>
+                </div>
               </div>
-            </div>
+            </AnimatedContent>
 
-            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-blue-300 transition" data-aos="fade-up" data-aos-delay="200">
-              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 font-bold shadow-md shadow-blue-500/20">2</div>
-              <div>
-                <h4 class="text-sm font-bold text-slate-800">Batas Jarak Gerbang (Maksimal 80 Meter)</h4>
-                <p class="text-xs text-slate-500">Tombol absen hanya aktif jika siswa sudah berada di area sekolah dalam jarak maksimal 80 meter.</p>
+            <AnimatedContent client:visible distance={16} duration={0.35} delay={0.09}>
+              <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-blue-300 transition">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 font-bold shadow-md shadow-blue-500/20">2</div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-800">Batas Jarak Gerbang (Maksimal 80 Meter)</h4>
+                  <p class="text-xs text-slate-500">Tombol absen hanya aktif jika siswa sudah berada di area sekolah dalam jarak maksimal 80 meter.</p>
+                </div>
               </div>
-            </div>
+            </AnimatedContent>
 
-            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-blue-300 transition" data-aos="fade-up" data-aos-delay="300">
-              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 font-bold shadow-md shadow-blue-500/20">3</div>
-              <div>
-                <h4 class="text-sm font-bold text-slate-800">Bebas Manipulasi & Anti Lokasi Palsu</h4>
-                <p class="text-xs text-slate-500">Sistem otomatis menolak penggunaan aplikasi Fake GPS sehingga catatan jam kehadiran selalu jujur dan pasti.</p>
+            <AnimatedContent client:visible distance={16} duration={0.35} delay={0.14}>
+              <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-blue-300 transition">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 font-bold shadow-md shadow-blue-500/20">3</div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-800">Bebas Manipulasi & Anti Lokasi Palsu</h4>
+                  <p class="text-xs text-slate-500">Sistem otomatis menolak penggunaan aplikasi Fake GPS sehingga catatan jam kehadiran selalu jujur dan pasti.</p>
+                </div>
               </div>
-            </div>
+            </AnimatedContent>
           </div>
         </div>
 
         <!-- Visual Foto Kampus Bersih Tanpa Card -->
-        <div class="lg:col-span-6" data-aos="blur-in" data-aos-duration="850">
-          <div class="relative w-full h-80 sm:h-96 rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80">
-            <img src="/assets/images/kampus-modern.jpg" alt="Lingkungan Kampus Modern" class="w-full h-full object-cover hover:scale-105 transition duration-700">
-          </div>
+        <div class="lg:col-span-6">
+          <AnimatedContent client:visible distance={20} duration={0.4} scale={0.97}>
+            <div class="relative w-full h-80 sm:h-96 rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80">
+              <img src="/assets/images/kampus-modern.jpg" alt="Lingkungan Kampus Modern" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+            </div>
+          </AnimatedContent>
         </div>
 
       </div>
@@ -275,53 +310,63 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section id="alur" class="py-20 sm:py-28 bg-slate-50 border-t border-slate-200/80 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="text-center max-w-2xl mx-auto mb-16 space-y-3" data-aos="fade-up">
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-100 px-3 py-1 rounded-full">Langkah Mudah</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Bagaimana Sistem Bekerja</h2>
-        <p class="text-sm text-slate-600">Alur kerja praktis bagi seluruh civitas akademika sekolah.</p>
-      </div>
+      <AnimatedContent client:visible distance={18} duration={0.35}>
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-100 px-3 py-1 rounded-full">Langkah Mudah</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Bagaimana Sistem Bekerja</h2>
+          <p class="text-sm text-slate-600">Alur kerja praktis bagi seluruh civitas akademika sekolah.</p>
+        </div>
+      </AnimatedContent>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
         
-        <div class="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3" data-aos="fade-up" data-aos-delay="100">
-          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold text-base">
-            01
-          </div>
-          <h4 class="text-base font-bold text-slate-900">Masuk Akun Sesuai Role</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">
-            Siswa, guru, wali kelas, atau admin login dengan kredensial resmi yang telah terdaftar di database sekolah.
-          </p>
-        </div>
+        <AnimatedContent client:visible distance={18} duration={0.35} delay={0.04}>
+          <SpotlightCard client:visible className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3 h-full" spotlightColor="rgba(37, 99, 235, 0.12)">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold text-base">
+              01
+            </div>
+            <h4 class="text-base font-bold text-slate-900">Masuk Akun Sesuai Role</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Siswa, guru, wali kelas, atau admin login dengan kredensial resmi yang telah terdaftar di database sekolah.
+            </p>
+          </SpotlightCard>
+        </AnimatedContent>
 
-        <div class="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3" data-aos="fade-up" data-aos-delay="200">
-          <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-base">
-            02
-          </div>
-          <h4 class="text-base font-bold text-slate-900">Presensi GPS Geofence</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">
-            Siswa membuka modul presensi, sistem memverifikasi posisi radius sekolah (80m), lalu mencatat absensi real-time.
-          </p>
-        </div>
+        <AnimatedContent client:visible distance={18} duration={0.35} delay={0.08}>
+          <SpotlightCard client:visible className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3 h-full" spotlightColor="rgba(79, 70, 229, 0.12)">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-base">
+              02
+            </div>
+            <h4 class="text-base font-bold text-slate-900">Presensi GPS Geofence</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Siswa membuka modul presensi, sistem memverifikasi posisi radius sekolah (80m), lalu mencatat absensi real-time.
+            </p>
+          </SpotlightCard>
+        </AnimatedContent>
 
-        <div class="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3" data-aos="fade-up" data-aos-delay="300">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-base">
-            03
-          </div>
-          <h4 class="text-base font-bold text-slate-900">Belajar & Ujian CBT</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">
-            Siswa mengikuti pembelajaran sesuai jadwal dan mengerjakan ujian daring terstandarisasi dengan simpan otomatis komputasi awan.
-          </p>
-        </div>
+        <AnimatedContent client:visible distance={18} duration={0.35} delay={0.12}>
+          <SpotlightCard client:visible className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3 h-full" spotlightColor="rgba(245, 158, 11, 0.12)">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-base">
+              03
+            </div>
+            <h4 class="text-base font-bold text-slate-900">Belajar & Ujian CBT</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Siswa mengikuti pembelajaran sesuai jadwal dan mengerjakan ujian daring terstandarisasi dengan simpan otomatis komputasi awan.
+            </p>
+          </SpotlightCard>
+        </AnimatedContent>
 
-        <div class="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3" data-aos="fade-up" data-aos-delay="400">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-base">
-            04
-          </div>
-          <h4 class="text-base font-bold text-slate-900">Rekap Nilai & Cetak</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">
-            Guru dan admin memperoleh rekapan presensi dan nilai akademik siap cetak dalam format resmi Excel dan PDF.
-          </p>
-        </div>
+        <AnimatedContent client:visible distance={18} duration={0.35} delay={0.16}>
+          <SpotlightCard client:visible className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-2xs space-y-3 h-full" spotlightColor="rgba(5, 150, 105, 0.12)">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-base">
+              04
+            </div>
+            <h4 class="text-base font-bold text-slate-900">Rekap Nilai & Cetak</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Guru dan admin memperoleh rekapan presensi dan nilai akademik siap cetak dalam format resmi Excel dan PDF.
+            </p>
+          </SpotlightCard>
+        </AnimatedContent>
 
       </div>
 
@@ -336,10 +381,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section id="faq" class="py-20 bg-slate-50 border-t border-slate-200/80 overflow-hidden">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       
-      <div class="text-center mb-12 space-y-2" data-aos="fade-up">
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-100 px-3 py-1 rounded-full">Tanya Jawab</span>
-        <h2 class="text-3xl font-extrabold text-slate-900">Pertanyaan yang Sering Diajukan</h2>
-      </div>
+      <AnimatedContent client:visible distance={16} duration={0.35}>
+        <div class="text-center mb-12 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-100 px-3 py-1 rounded-full">Tanya Jawab</span>
+          <h2 class="text-3xl font-extrabold text-slate-900">Pertanyaan yang Sering Diajukan</h2>
+        </div>
+      </AnimatedContent>
 
       <div class="space-y-3">
         
@@ -391,7 +438,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- ============================================================== -->
   <!-- FOOTER (KOTAK MUNCUL DARI BLUR KE NYATA) -->
   <!-- ============================================================== -->
-  <footer class="bg-blue-600 text-white py-14 border-t border-blue-500 shadow-xl text-xs" data-aos="blur-in" data-aos-duration="950">
+  <footer class="bg-blue-600 text-white py-14 border-t border-blue-500 shadow-xl text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-blue-500/60">
@@ -454,6 +501,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </footer>
 
   <!-- Scripts -->
-  <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script is:inline src="/js/main.js"></script>
 </BaseLayout>

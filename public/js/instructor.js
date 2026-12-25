@@ -262,10 +262,6 @@ function renderRoleSidebar(role) {
   // Tambahkan Menu Navigasi Standar di Bagian Bawah
   html += `
     <div class="instructor-sidebar-title pt-3">Akses & Sesi</div>
-    <a href="/dashboard" class="instructor-nav-link text-slate-500">
-      <i data-lucide="monitor"></i>
-      <span>Mode Portal Siswa</span>
-    </a>
     <a href="javascript:void(0)" onclick="logoutUser()" class="instructor-nav-link text-rose-600 hover:bg-rose-50 hover:text-rose-700">
       <i data-lucide="log-out" class="text-rose-500"></i>
       <span>Keluar dari Sistem</span>
@@ -929,11 +925,19 @@ function saveNewStudent(e) {
 }
 
 // 6. Reset Kata Sandi Pengguna (Admin TU)
-function resetUserPasswordDirect(username) {
-  if (confirm(`Reset kata sandi akun ${username} ke kata sandi standar sekolah?`)) {
-    if (typeof showToast === 'function') {
-      showToast(`Kata sandi akun ${username} berhasil direset ke sandi awal!`, 'success');
-    }
+async function resetUserPasswordDirect(username) {
+  const confirmed = typeof showConfirm === 'function'
+    ? await showConfirm({
+        title: 'Reset Kata Sandi?',
+        message: `Kata sandi akun ${username} akan dikembalikan ke kata sandi standar sekolah.`,
+        confirmText: 'Ya, Reset',
+        cancelText: 'Batal',
+        variant: 'danger'
+      })
+    : true;
+
+  if (confirmed && typeof showToast === 'function') {
+    showToast(`Kata sandi akun ${username} berhasil direset ke sandi awal!`, 'success');
   }
 }
 

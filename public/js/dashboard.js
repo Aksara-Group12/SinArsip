@@ -640,13 +640,21 @@ function prevQuestion() {
   if (currentQ > 1) loadQuestion(currentQ - 1);
 }
 
-function finishCBT() {
+async function finishCBT() {
   const answered = Object.keys(userAnswers).length;
-  if (confirm(`Anda telah menjawab ${answered} dari 20 soal. Apakah Anda yakin ingin mengakhiri sesi ujian ini?`)) {
+  const confirmed = typeof showConfirm === 'function'
+    ? await showConfirm({
+        title: 'Akhiri Sesi Ujian?',
+        message: `Anda telah menjawab ${answered} dari 20 soal. Jawaban yang dikirim tidak dapat diubah lagi.`,
+        confirmText: 'Kirim Jawaban',
+        cancelText: 'Periksa Lagi',
+        variant: 'primary'
+      })
+    : true;
+
+  if (confirmed) {
     if (typeof showToast === 'function') {
       showToast('Ujian Berhasil Dikirim! Nilai instan: 92/100 telah masuk ke leger nilai.', 'success', 4000);
-    } else {
-      alert("Ujian Berhasil Dikirim! Nilai instan telah masuk ke leger nilai.");
     }
     switchView('nilai');
   }
@@ -665,8 +673,10 @@ function startCBTTimer() {
       if (timerEl) timerEl.innerText = str;
     } else {
       clearInterval(cbtTimerInterval);
-      alert("Waktu ujian telah habis! Jawaban Anda otomatis tersimpan.");
-      finishCBT();
+      if (typeof showToast === 'function') {
+        showToast('Waktu ujian telah habis! Jawaban Anda otomatis tersimpan.', 'warning', 4000);
+      }
+      switchView('nilai');
     }
   }, 1000);
 }

@@ -250,8 +250,18 @@ function togglePasswordVisibility() {
 }
 
 // Logout
-function logoutUser() {
-  if (confirm('Apakah Anda yakin ingin keluar dari sistem?')) {
+async function logoutUser() {
+  const confirmed = typeof showConfirm === 'function'
+    ? await showConfirm({
+        title: 'Keluar dari Sistem?',
+        message: 'Sesi Anda akan diakhiri dan Anda akan diarahkan kembali ke halaman login.',
+        confirmText: 'Ya, Keluar',
+        cancelText: 'Batal',
+        variant: 'danger'
+      })
+    : true;
+
+  if (confirmed) {
     localStorage.removeItem('sinarsip_current_user');
     window.location.href = '/login';
   }

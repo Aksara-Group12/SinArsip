@@ -173,19 +173,35 @@
 }
 
 /* ==============================================================
-   Custom AOS Animation: Muncul dari Blur ke Nyata untuk Kotak & Footer
+   Fast & Smooth GPU Scroll Reveal (Zero-Dependency)
    ============================================================== */
-[data-aos="blur-in"] {
+[data-aos] {
   opacity: 0;
-  filter: blur(16px);
-  transform: translateY(24px);
-  transition-property: opacity, filter, transform;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
-[data-aos="blur-in"].aos-animate {
+[data-aos].is-visible {
   opacity: 1;
-  filter: blur(0px);
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Stagger ringan agar tetap terasa cepat & responsif */
+[data-aos][data-aos-delay="100"] { transition-delay: 40ms; }
+[data-aos][data-aos-delay="180"] { transition-delay: 70ms; }
+[data-aos][data-aos-delay="200"] { transition-delay: 80ms; }
+[data-aos][data-aos-delay="250"] { transition-delay: 100ms; }
+[data-aos][data-aos-delay="300"] { transition-delay: 120ms; }
+[data-aos][data-aos-delay="400"] { transition-delay: 160ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 
